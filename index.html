@@ -4,35 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#1A0B2E">
 
-<title>EDITMORA | Video Editor & Visual Storyteller</title>
-<meta name="description" content="Explore cinematic video editing, creative storytelling and visual projects by EDITMORA.">
+<title>VEDITMAX | Video Editor & Visual Storyteller</title>
+<meta name="description" content="Discover cinematic video editing, creative storytelling, brand films and visual projects by VEDITMAX.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/*:root {
-    --bg: #101010;
-    --surface: #191919;
-    --white: #f5f3ee;
-    --muted: #92918c;
-    --accent: #d6ff3f;
-    --line: rgba(255,255,255,.13);
-    --mono: 'DM Mono', monospace;
-    --font: 'Manrope', sans-serif;
-}*/
-    :root {
+
+/* =====================================
+   01. ROOT & GLOBAL
+===================================== */
+
+:root {
     --bg: #1A0B2E;
     --surface: #261442;
+    --surface-2: #321B50;
     --white: #FFFFFF;
     --muted: #CAB5FD;
     --accent: #7C3AED;
     --pink: #EC4899;
     --lavender: #CAB5FD;
-    --line: rgba(255,255,255,0.15);
+    --line: rgba(255,255,255,.15);
+    --mono: 'DM Mono', monospace;
+    --font: 'Manrope', sans-serif;
+}
+
+body.light-mode {
+    --bg: #FFFFFF;
+    --surface: #F5F0FF;
+    --surface-2: #EDE3FC;
+    --white: #1A0B2E;
+    --muted: #66547E;
+    --accent: #7C3AED;
+    --pink: #EC4899;
+    --lavender: #7C3AED;
+    --line: rgba(26,11,46,.15);
 }
 
 * {
@@ -50,6 +60,7 @@ body {
     color: var(--white);
     font-family: var(--font);
     overflow-x: hidden;
+    transition: background .35s ease, color .35s ease;
 }
 
 a {
@@ -62,11 +73,18 @@ button {
 }
 
 ::selection {
-    background: var(--accent);
-    color: #101010;
+    background: var(--pink);
+    color: #FFFFFF;
 }
 
-/* NAVIGATION */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =====================================
+   02. NAVIGATION
+===================================== */
 
 .navbar {
     height: 88px;
@@ -78,51 +96,80 @@ button {
     position: absolute;
     top: 0;
     width: 100%;
-    z-index: 10;
+    z-index: 20;
+    background: var(--bg);
 }
 
 .logo {
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: -1.5px;
 }
 
 .logo span {
-    color: var(--accent);
+    color: var(--pink);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 38px;
+    gap: 35px;
 }
 
 .nav-links a {
-    font-size: 12px;
-    color: #c1c1bc;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
     transition: .3s;
 }
 
 .nav-links a:hover {
-    color: var(--accent);
+    color: var(--pink);
 }
 
 .nav-contact {
     border: 1px solid var(--line);
-    padding: 12px 20px;
+    padding: 12px 19px;
     border-radius: 30px;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--white);
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.theme-toggle:hover {
+    background: var(--accent);
+    color: #FFFFFF;
+    transform: rotate(25deg);
 }
 
 .menu-btn {
     display: none;
-    color: white;
+    color: var(--white);
     background: none;
     border: none;
     font-size: 25px;
     cursor: pointer;
 }
 
-/* HERO */
+/* =====================================
+   03. HERO
+===================================== */
 
 .hero {
     min-height: 790px;
@@ -138,11 +185,28 @@ button {
 .hero::before {
     content: "";
     position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(214,255,63,.08), transparent 70%);
-    top: 10%;
-    right: 15%;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(
+        circle,
+        rgba(124,58,237,.25),
+        rgba(236,72,153,.08) 40%,
+        transparent 70%
+    );
+    top: 5%;
+    right: 5%;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(202,181,253,.12);
+    border-radius: 50%;
+    right: 12%;
+    top: 20%;
     pointer-events: none;
 }
 
@@ -154,7 +218,7 @@ button {
 
 .eyebrow {
     font-family: var(--mono);
-    color: var(--accent);
+    color: var(--pink);
     font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -170,7 +234,7 @@ button {
 }
 
 .hero h1 span {
-    color: var(--accent);
+    color: var(--pink);
 }
 
 .hero-description {
@@ -189,11 +253,11 @@ button {
 }
 
 .primary-btn {
-    background: var(--accent);
-    color: #101010;
+    background: linear-gradient(110deg, var(--accent), var(--pink));
+    color: #FFFFFF;
     padding: 17px 27px;
     border-radius: 3px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
@@ -203,16 +267,16 @@ button {
 
 .primary-btn:hover {
     transform: translateY(-4px);
-    background: white;
+    box-shadow: 0 12px 35px rgba(124,58,237,.3);
 }
 
 .text-btn {
     font-size: 12px;
-    color: #ccc;
+    color: var(--muted);
 }
 
 .text-btn:hover {
-    color: var(--accent);
+    color: var(--pink);
 }
 
 .hero-bottom {
@@ -224,42 +288,43 @@ button {
     justify-content: space-between;
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 1px;
 }
 
-/* CAMERA RULER - RIGHT SIDE */
+/* =====================================
+   04. CAMERA RULER
+===================================== */
 
 .camera-ruler {
     position: fixed;
-    z-index: 20;
+    z-index: 15;
     top: 50%;
     right: 0;
     transform: translateY(-50%);
     width: 66px;
     padding: 22px 0;
-    background: rgba(15,15,15,.92);
-    border-left: 1px solid rgba(255,255,255,.16);
-    border-top: 1px solid rgba(255,255,255,.16);
-    border-bottom: 1px solid rgba(255,255,255,.16);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     backdrop-filter: blur(12px);
 }
 
 .ruler-label {
     font-family: var(--mono);
     font-size: 8px;
-    color: var(--accent);
+    color: var(--pink);
     text-align: center;
     letter-spacing: 1px;
     margin-bottom: 18px;
 }
 
 .ruler-scale {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 13px;
-    padding: 0 0 0 10px;
+    padding-left: 10px;
 }
 
 .ruler-mark {
@@ -273,42 +338,41 @@ button {
     display: block;
     height: 1px;
     width: 13px;
-    background: #777;
+    background: var(--muted);
 }
 
 .ruler-mark.major i {
     width: 25px;
-    background: var(--white);
 }
 
 .ruler-mark span {
     font-family: var(--mono);
     font-size: 8px;
-    color: #aaa;
+    color: var(--muted);
 }
 
 .ruler-mark.active i {
-    background: var(--accent);
+    background: var(--pink);
     width: 30px;
 }
 
 .ruler-mark.active span {
-    color: var(--accent);
+    color: var(--pink);
 }
 
 .ruler-indicator {
     width: 9px;
     height: 9px;
-    background: var(--accent);
+    background: var(--pink);
     border-radius: 50%;
     margin: 20px auto 0;
-    box-shadow: 0 0 14px var(--accent);
+    box-shadow: 0 0 14px var(--pink);
     animation: pulse 2s infinite;
 }
 
 .ruler-bottom {
     font-family: var(--mono);
-    color: #777;
+    color: var(--muted);
     font-size: 8px;
     text-align: center;
     margin-top: 15px;
@@ -318,9 +382,11 @@ button {
     50% { opacity: .35; }
 }
 
-/* SECTION COMMON */
+/* =====================================
+   05. COMMON SECTION STYLES
+===================================== */
 
-section:not(.hero) {
+section:not(.hero):not(.immersive-projects) {
     padding: 120px 8%;
 }
 
@@ -333,7 +399,7 @@ section:not(.hero) {
 
 .section-label {
     font-family: var(--mono);
-    color: var(--accent);
+    color: var(--pink);
     font-size: 10px;
     letter-spacing: 3px;
     margin-bottom: 18px;
@@ -352,10 +418,12 @@ section:not(.hero) {
     line-height: 1.8;
 }
 
-/* SHOWREEL */
+/* =====================================
+   06. SHOWREEL
+===================================== */
 
 .showreel {
-    background: #171717;
+    background: var(--surface);
 }
 
 .showreel-frame {
@@ -364,8 +432,9 @@ section:not(.hero) {
     position: relative;
     overflow: hidden;
     background:
-        linear-gradient(0deg, rgba(0,0,0,.75), transparent),
-        url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800') center/cover;
+        linear-gradient(0deg, rgba(12,4,24,.8), transparent),
+        url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1800')
+        center/cover;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -376,8 +445,8 @@ section:not(.hero) {
     width: 78px;
     height: 78px;
     border-radius: 50%;
-    background: var(--accent);
-    color: #111;
+    background: linear-gradient(120deg, var(--accent), var(--pink));
+    color: #FFFFFF;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -394,103 +463,233 @@ section:not(.hero) {
     bottom: 28px;
     left: 30px;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 2px;
+    color: #FFFFFF;
 }
 
-/* PROJECTS */
+/* =====================================
+   07. IMMERSIVE 3D PROJECT GALLERY
+===================================== */
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 45px 25px;
-}
-
-.project-card {
-    cursor: pointer;
-}
-
-.project-image {
+.immersive-projects {
+    height: 280vh;
+    padding: 0 !important;
     position: relative;
-    width: 100%;
-    aspect-ratio: 16/10;
-    overflow: hidden;
-    background: var(--surface);
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(124,58,237,.16),
+            transparent 55%
+        ),
+        var(--bg);
+    overflow: clip;
 }
 
-.project-image img {
+.immersive-stage {
+    height: 100vh;
+    min-height: 650px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1400px;
+    isolation: isolate;
+}
+
+/* Decorative circles */
+
+.immersive-stage::before {
+    content: "";
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    max-width: 900px;
+    max-height: 900px;
+    border: 1px solid rgba(202,181,253,.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.immersive-stage::after {
+    content: "";
+    position: absolute;
+    width: 55vw;
+    height: 55vw;
+    max-width: 650px;
+    max-height: 650px;
+    border: 1px solid rgba(236,72,153,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Gallery heading */
+
+.immersive-heading {
+    position: absolute;
+    top: 9%;
+    left: 8%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.immersive-heading span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--pink);
+}
+
+.immersive-heading h2 {
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: .98;
+    letter-spacing: -3px;
+    color: var(--white);
+    margin-top: 17px;
+}
+
+.immersive-heading h2 em {
+    font-style: normal;
+    color: var(--lavender);
+}
+
+/* 3D orbit */
+
+.gallery-orbit {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Individual project cards */
+
+.orbit-card {
+    position: absolute;
+    left: 50%;
+    top: 53%;
+    width: clamp(230px, 29vw, 390px);
+    aspect-ratio: 1 / 1;
+    display: block;
+    overflow: hidden;
+    border-radius: 15px;
+    background: var(--surface);
+    border: 1px solid rgba(202,181,253,.28);
+    box-shadow: 0 30px 90px rgba(0,0,0,.38);
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    text-decoration: none;
+}
+
+.orbit-card img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .7s;
-    filter: brightness(.8);
+    transition: transform .8s ease;
 }
 
-.project-card:hover .project-image img {
-    transform: scale(1.06);
-    filter: brightness(1);
+.orbit-card:hover img {
+    transform: scale(1.08);
 }
 
-.project-number {
+.orbit-card::after {
+    content: "";
     position: absolute;
-    top: 20px;
-    left: 20px;
-    font-family: var(--mono);
-    font-size: 10px;
-    color: white;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(12,4,24,.95) 0%,
+        rgba(12,4,24,.2) 50%,
+        transparent 100%
+    );
+    pointer-events: none;
 }
 
-.project-arrow {
+.orbit-card-info {
     position: absolute;
+    z-index: 2;
+    left: 25px;
     right: 20px;
-    bottom: 20px;
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    background: var(--accent);
-    color: #111;
-    font-size: 19px;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: .3s;
+    bottom: 25px;
+    color: #FFFFFF;
 }
 
-.project-card:hover .project-arrow {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.project-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 19px;
-}
-
-.project-info h3 {
-    font-size: 19px;
-    font-weight: 700;
-}
-
-.project-info p {
+.orbit-card-info span {
+    color: #CAB5FD;
     font-family: var(--mono);
     font-size: 9px;
-    color: var(--muted);
-    margin-top: 7px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
-.project-year {
+.orbit-card-info h3 {
+    font-size: clamp(19px, 2vw, 27px);
+    margin: 12px 0;
+    letter-spacing: -.5px;
+}
+
+.orbit-card-info small {
+    color: #EC4899;
     font-family: var(--mono);
-    color: var(--muted);
-    font-size: 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-/* ABOUT */
+/* Gallery footer */
+
+.immersive-bottom {
+    position: absolute;
+    z-index: 5;
+    left: 8%;
+    right: 8%;
+    bottom: 7%;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.immersive-progress {
+    height: 2px;
+    flex: 1;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.immersive-progress div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--pink));
+}
+
+.immersive-side-note {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+    color: var(--muted);
+    opacity: .55;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* =====================================
+   08. ABOUT
+===================================== */
 
 .about {
-    background: #171717;
+    background: var(--surface);
 }
 
 .about-content {
@@ -504,7 +703,8 @@ section:not(.hero) {
     aspect-ratio: 4/5;
     background:
         linear-gradient(0deg, rgba(0,0,0,.1), transparent),
-        url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=1000') center/cover;
+        url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=1000')
+        center/cover;
 }
 
 .about-text h2 {
@@ -515,7 +715,7 @@ section:not(.hero) {
 }
 
 .about-text h2 span {
-    color: var(--accent);
+    color: var(--pink);
 }
 
 .about-text p {
@@ -537,10 +737,12 @@ section:not(.hero) {
     padding: 11px 15px;
     font-family: var(--mono);
     font-size: 9px;
-    color: #ccc;
+    color: var(--muted);
 }
 
-/* SERVICES */
+/* =====================================
+   09. SERVICES
+===================================== */
 
 .services-grid {
     display: grid;
@@ -558,11 +760,11 @@ section:not(.hero) {
 }
 
 .service-card:hover {
-    background: #1a1a1a;
+    background: var(--surface);
 }
 
 .service-icon {
-    color: var(--accent);
+    color: var(--pink);
     font-size: 25px;
     margin-bottom: 35px;
 }
@@ -578,16 +780,19 @@ section:not(.hero) {
     line-height: 1.8;
 }
 
-/* CONTACT */
+/* =====================================
+   10. CONTACT
+===================================== */
 
 .contact {
-    background: var(--accent);
-    color: #101010;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(124,58,237,.45),
+            transparent 60%
+        ),
+        var(--surface);
     text-align: center;
-}
-
-.contact .section-label {
-    color: #343c19;
 }
 
 .contact h2 {
@@ -597,27 +802,34 @@ section:not(.hero) {
     margin-bottom: 25px;
 }
 
+.contact h2 span {
+    color: var(--pink);
+}
+
 .contact p {
     font-size: 13px;
     margin-bottom: 35px;
-    color: #424b23;
+    color: var(--muted);
 }
 
 .contact-btn {
     display: inline-block;
-    background: #101010;
-    color: white;
+    background: linear-gradient(110deg, var(--accent), var(--pink));
+    color: #FFFFFF;
     padding: 17px 30px;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 800;
     transition: .3s;
 }
 
 .contact-btn:hover {
-    background: white;
-    color: #101010;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(124,58,237,.3);
 }
 
-/* FOOTER */
+/* =====================================
+   11. FOOTER
+===================================== */
 
 footer {
     padding: 35px 8%;
@@ -626,19 +838,26 @@ footer {
     align-items: center;
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .footer-logo {
-    color: white;
+    color: var(--white);
     font-family: var(--font);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
 }
 
-/* RESPONSIVE */
+.footer-logo span {
+    color: var(--pink);
+}
+
+/* =====================================
+   12. RESPONSIVE
+===================================== */
 
 @media(max-width: 900px) {
+
     .hero {
         padding-right: 100px;
     }
@@ -653,13 +872,27 @@ footer {
 }
 
 @media(max-width: 650px) {
+
     .navbar {
         height: 72px;
         padding: 0 6%;
     }
 
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+
     .menu-btn {
         display: block;
+        order: 2;
+    }
+
+    .theme-toggle {
+        order: 1;
     }
 
     .nav-links {
@@ -668,7 +901,7 @@ footer {
         top: 72px;
         left: 0;
         width: 100%;
-        background: #171717;
+        background: var(--bg);
         padding: 30px 7%;
         flex-direction: column;
         align-items: flex-start;
@@ -695,17 +928,23 @@ footer {
         font-size: 12px;
     }
 
+    .hero-buttons {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
     .hero-bottom {
         left: 7%;
         right: 85px;
         font-size: 8px;
+        gap: 15px;
     }
 
     .camera-ruler {
         width: 55px;
     }
 
-    section:not(.hero) {
+    section:not(.hero):not(.immersive-projects) {
         padding: 85px 7%;
     }
 
@@ -717,9 +956,66 @@ footer {
         margin-top: 20px;
     }
 
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
+    .showreel-frame {
+        aspect-ratio: 16/10;
+    }
+
+    .immersive-projects {
+        height: 230vh;
+    }
+
+    .immersive-stage {
+        min-height: 600px;
+    }
+
+    .immersive-heading {
+        top: 10%;
+        left: 7%;
+    }
+
+    .immersive-heading h2 {
+        font-size: 39px;
+        letter-spacing: -1.5px;
+    }
+
+    .orbit-card {
+        width: min(68vw, 300px);
+        border-radius: 12px;
+    }
+
+    .orbit-card-info {
+        left: 16px;
+        bottom: 17px;
+    }
+
+    .orbit-card-info h3 {
+        font-size: 19px;
+    }
+
+    .orbit-card-info span {
+        font-size: 8px;
+    }
+
+    .immersive-bottom {
+        left: 7%;
+        right: 7%;
+        bottom: 8%;
+        gap: 12px;
+        font-size: 8px;
+    }
+
+    .immersive-side-note {
+        display: none;
+    }
+
+    .immersive-stage::before {
+        width: 110vw;
+        height: 110vw;
+    }
+
+    .immersive-stage::after {
+        width: 85vw;
+        height: 85vw;
     }
 
     .about-content {
@@ -735,10 +1031,6 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .showreel-frame {
-        aspect-ratio: 16/10;
-    }
-
     .contact h2 {
         letter-spacing: -3px;
     }
@@ -751,918 +1043,61 @@ footer {
     }
 }
 
-    
-/* 3D PROJECT CAROUSEL */
-
-.projects-section {
-    overflow: hidden;
-    perspective: 1200px;
-}
-
-.carousel-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 35px;
-    margin: 70px auto 45px;
-}
-
-.carousel-scene {
-    width: 340px;
-    height: 340px;
-    perspective: 1000px;
-    position: relative;
-    touch-action: pan-y;
-}
-
-.project-cube {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform .85s cubic-bezier(.2,.7,.2,1);
-}
-
-.cube-face {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    overflow: hidden;
-    background: #202020;
-    border: 1px solid rgba(255,255,255,.2);
-    backface-visibility: hidden;
-    cursor: pointer;
-}
-
-.cube-face img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .5s;
-    filter: brightness(.75);
-}
-
-.cube-face:hover img {
-    transform: scale(1.07);
-    filter: brightness(1);
-}
-
-.cube-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 22px;
-    background: linear-gradient(
-        180deg,
-        rgba(0,0,0,.35),
-        transparent 35%,
-        rgba(0,0,0,.85)
-    );
-}
-
-.cube-number {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--accent);
-}
-
-.cube-details h3 {
-    font-size: 24px;
-    margin-bottom: 8px;
-}
-
-.cube-details p {
-    font-family: var(--mono);
-    color: #ccc;
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-.cube-open {
-    position: absolute;
-    right: 20px;
-    bottom: 22px;
-    width: 38px;
-    height: 38px;
-    background: var(--accent);
-    color: #111;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-}
-
-.carousel-arrow {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.carousel-arrow:hover {
-    background: var(--accent);
-    color: #111;
-    border-color: var(--accent);
-}
-
-.carousel-footer {
-    max-width: 550px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-family: var(--mono);
-    font-size: 9px;
-    color: var(--muted);
-}
-
-.carousel-progress {
-    flex: 1;
-    height: 2px;
-    background: #333;
-}
-
-.carousel-progress div {
-    height: 100%;
-    width: 0;
-    background: var(--accent);
-    transition: width .4s;
-}
-
-/* PROJECT MODAL */
-
-.project-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(0,0,0,.9);
-    backdrop-filter: blur(12px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-}
-
-.project-modal.active {
-    display: flex;
-}
-
-.modal-content {
-    position: relative;
-    width: min(850px, 100%);
-    background: #191919;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 1px solid var(--line);
-    animation: modalIn .35s ease;
-}
-
-@keyframes modalIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.modal-image {
-    min-height: 400px;
-}
-
-.modal-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.modal-info {
-    padding: 55px 35px;
-    align-self: center;
-}
-
-.modal-info span {
-    color: var(--accent);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.modal-info h2 {
-    font-size: 32px;
-    margin: 20px 0;
-}
-
-.modal-info p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-    margin-bottom: 30px;
-}
-
-.modal-info a {
-    display: inline-block;
-    background: var(--accent);
-    color: #111;
-    padding: 14px 20px;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-.modal-close {
-    position: absolute;
-    right: 15px;
-    top: 15px;
-    z-index: 5;
-    width: 35px;
-    height: 35px;
-    background: #252525;
-    border: none;
-    color: white;
-    cursor: pointer;
-}
-
-/* MOBILE */
-
-@media(max-width: 650px) {
-    .carousel-wrapper {
-        gap: 10px;
-        margin: 45px auto 35px;
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    .carousel-scene {
-        width: min(250px, 65vw);
-        height: min(250px, 65vw);
-    }
-
-    .cube-face {
-        width: min(250px, 65vw);
-        height: min(250px, 65vw);
-    }
-
-    .cube-details h3 {
-        font-size: 18px;
-    }
-
-    .carousel-arrow {
-        width: 35px;
-        height: 35px;
-        font-size: 17px;
-    }
-
-    .carousel-footer {
-        gap: 10px;
-        font-size: 8px;
-    }
-
-    .modal-content {
-        grid-template-columns: 1fr;
-        max-height: 85vh;
-        overflow-y: auto;
-    }
-
-    .modal-image {
-        min-height: 220px;
-        height: 220px;
-    }
-
-    .modal-info {
-        padding: 25px;
-    }
-
-    .modal-info h2 {
-        font-size: 25px;
+    .orbit-card,
+    .orbit-card img {
+        transition: none;
     }
 }
-
-    /* THEME VARIABLES */
-
-:root {
-    --bg: #1A0B2E;
-    --surface: #261442;
-    --white: #FFFFFF;
-    --muted: #CAB5FD;
-    --accent: #7C3AED;
-    --pink: #EC4899;
-    --lavender: #CAB5FD;
-    --line: rgba(255,255,255,.15);
-}
-
-body.light-mode {
-    --bg: #FFFFFF;
-    --surface: #F5F0FF;
-    --white: #1A0B2E;
-    --muted: #66547E;
-    --accent: #7C3AED;
-    --pink: #EC4899;
-    --lavender: #7C3AED;
-    --line: rgba(26,11,46,.15);
-}
-
-/* APPLY THEME */
-
-body {
-    background: var(--bg);
-    color: var(--white);
-    transition: background .35s ease, color .35s ease;
-}
-
-.showreel,
-.about {
-    background: var(--surface);
-    transition: background .35s ease;
-}
-
-.navbar {
-    background: var(--bg);
-    border-color: var(--line);
-}
-
-.nav-links a,
-.text-btn {
-    color: var(--white);
-}
-
-.section-note,
-.hero-description,
-.project-info p,
-.about-text p {
-    color: var(--muted);
-}
-
-.service-card:hover {
-    background: var(--surface);
-}
-
-.cube-face {
-    background: var(--surface);
-    border-color: var(--line);
-}
-
-/* THEME TOGGLE */
-
-.theme-toggle {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--white);
-    font-size: 19px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.theme-toggle:hover {
-    background: var(--accent);
-    color: white;
-    transform: rotate(25deg);
-}
-
-@media(max-width:650px) {
-    .theme-toggle {
-        margin-left: auto;
-        margin-right: 15px;
-    }
-}
-
-    
-/* ===== VIDEO EDITING TIMELINE ===== */
-
-.projects-section {
-    position: relative;
-    width: 100%;
-    height: 220vh;
-    padding: 0 !important;
-    background: var(--bg);
-    overflow: clip;
-}
-
-.timeline-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    padding: 70px 0 45px;
-}
-
-.timeline-heading {
-    width: 100%;
-    padding: 0 7%;
-    margin-bottom: 55px;
-    z-index: 2;
-}
-
-.timeline-heading .eyebrow {
-    color: var(--pink);
-    letter-spacing: 4px;
-    font-size: 11px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-}
-
-.timeline-heading h2 {
-    color: var(--white);
-    font-size: clamp(36px, 6vw, 76px);
-    line-height: 1;
-    margin: 0;
-    letter-spacing: -3px;
-}
-
-.timeline-heading h2 span {
-    color: var(--pink);
-}
-
-.timeline-window {
-    width: 100%;
-    overflow: visible;
-    padding-left: 7%;
-}
-
-.timeline-track {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    width: max-content;
-    will-change: transform;
-    transform: translateX(0);
-}
-
-.timeline-clip {
-    position: relative;
-    flex: 0 0 390px;
-    width: 390px;
-    padding: 10px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    cursor: pointer;
-    transition: border-color .3s ease, transform .3s ease;
-}
-
-.timeline-clip:hover {
-    border-color: var(--pink);
-    transform: translateY(-8px);
-}
-
-.clip-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.clip-top .clip-number {
-    color: var(--pink);
-}
-
-.clip-thumbnail {
-    height: 220px;
-    width: 100%;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:
-        radial-gradient(circle at 70% 30%, rgba(236, 72, 153, .7), transparent 35%),
-        linear-gradient(135deg, #1A0B2E, #7C3AED);
-}
-
-.clip-thumbnail::after {
-    content: "▶";
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 54px;
-    height: 54px;
-    border: 1px solid rgba(255,255,255,.7);
-    border-radius: 50%;
-    color: white;
-    font-size: 17px;
-    padding-left: 3px;
-    background: rgba(26,11,46,.35);
-    backdrop-filter: blur(8px);
-    transition: transform .3s ease, background .3s ease;
-}
-
-.timeline-clip:hover .clip-thumbnail::after {
-    transform: scale(1.15);
-    background: var(--pink);
-}
-
-.clip-thumbnail img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.clip-info {
-    padding: 17px 5px 8px;
-}
-
-.clip-info h3 {
-    color: var(--white);
-    font-size: 20px;
-    margin: 0 0 7px;
-}
-
-.clip-info p {
-    color: var(--muted);
-    font-size: 12px;
-    margin: 0;
-}
-
-.clip-track {
-    display: flex;
-    gap: 4px;
-    margin-top: 15px;
-    height: 5px;
-}
-
-.clip-track span {
-    flex: 1;
-    border-radius: 5px;
-    background: var(--accent);
-}
-
-.clip-track span:nth-child(2) {
-    background: var(--pink);
-}
-
-.timeline-footer {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 0 7%;
-    margin-top: 45px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.timeline-progress {
-    flex: 1;
-    height: 2px;
-    background: var(--line);
-    overflow: hidden;
-}
-
-.timeline-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--pink);
-}
-
-.timeline-hint {
-    color: var(--lavender);
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .projects-section {
-        height: 190vh;
-    }
-
-    .timeline-stage {
-        padding: 60px 0 30px;
-    }
-
-    .timeline-heading {
-        margin-bottom: 35px;
-        padding: 0 6%;
-    }
-
-    .timeline-heading h2 {
-        letter-spacing: -1.5px;
-    }
-
-    .timeline-window {
-        padding-left: 6%;
-    }
-
-    .timeline-track {
-        gap: 16px;
-    }
-
-    .timeline-clip {
-        flex-basis: 78vw;
-        width: 78vw;
-    }
-
-    .clip-thumbnail {
-        height: 190px;
-    }
-
-    .timeline-footer {
-        padding: 0 6%;
-        margin-top: 30px;
-        font-size: 8px;
-    }
-
-    .timeline-hint {
-        display: none;
-    }
-}
-
-    
-/* ===== 3D CURVED PROJECT GALLERY ===== */
-
-.projects-section {
-  width: 100%;
-  min-height: 850px;
-  padding: 110px 5%;
-  overflow: hidden;
-  position: relative;
-  background: var(--bg);
-}
-
-.projects-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.section-tag {
-  color: var(--pink);
-  font-size: 11px;
-  letter-spacing: 4px;
-  font-weight: 700;
-}
-
-.projects-heading h2 {
-  color: var(--white);
-  font-size: clamp(36px, 5vw, 65px);
-  margin: 15px 0;
-}
-
-.projects-heading h2 span {
-  color: var(--pink);
-}
-
-.projects-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.curved-gallery {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  position: relative;
-}
-
-.gallery-stage {
-  width: min(100%, 1050px);
-  height: 510px;
-  perspective: 1400px;
-  perspective-origin: 50% 45%;
-  overflow: visible;
-  touch-action: pan-y;
-}
-
-.curved-grid {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 22px;
-  transform-style: preserve-3d;
-  transition: transform 1s cubic-bezier(.2,.75,.25,1);
-}
-
-.curved-card {
-  position: relative;
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid rgba(202,181,253,.2);
-  box-shadow: 0 20px 50px rgba(0,0,0,.25);
-  transform-style: preserve-3d;
-  transition:
-    transform .7s ease,
-    box-shadow .7s ease,
-    border-color .7s ease;
-  text-decoration: none;
-}
-
-.curved-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .8s ease;
-}
-
-.curved-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(15,5,30,.95) 0%,
-    rgba(15,5,30,.15) 55%,
-    transparent 100%
-  );
-}
-
-.card-info {
-  position: absolute;
-  z-index: 2;
-  left: 20px;
-  right: 15px;
-  bottom: 20px;
-  color: #fff;
-}
-
-.card-info span {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #CAB5FD;
-}
-
-.card-info h3 {
-  font-size: 20px;
-  margin: 8px 0 0;
-  color: #fff;
-}
-
-.curved-card:hover {
-  transform: translateY(-12px) scale(1.04) !important;
-  border-color: #EC4899;
-  box-shadow: 0 25px 60px rgba(124,58,237,.35);
-  z-index: 5;
-}
-
-.curved-card:hover img {
-  transform: scale(1.1);
-}
-
-/* Curved 3D arrangement */
-
-.curved-card:nth-child(1),
-.curved-card:nth-child(4) {
-  transform: translateZ(-55px) rotateY(13deg) scale(.94);
-}
-
-.curved-card:nth-child(2),
-.curved-card:nth-child(5) {
-  transform: translateZ(65px) scale(1.04);
-  z-index: 2;
-}
-
-.curved-card:nth-child(3),
-.curved-card:nth-child(6) {
-  transform: translateZ(-55px) rotateY(-13deg) scale(.94);
-}
-
-.gallery-arrow {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border: 1px solid rgba(202,181,253,.35);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--white);
-  font-size: 30px;
-  cursor: pointer;
-  transition: .3s ease;
-  z-index: 5;
-}
-
-.gallery-arrow:hover {
-  background: #7C3AED;
-  border-color: #EC4899;
-  transform: scale(1.1);
-}
-
-.gallery-footer {
-  max-width: 1050px;
-  margin: 25px auto 0;
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-/* Light mode */
-
-body.light-mode .curved-card {
-  border-color: rgba(26,11,46,.15);
-  box-shadow: 0 20px 45px rgba(26,11,46,.12);
-}
-
-/* Responsive */
-
-@media (max-width: 700px) {
-  .projects-section {
-    padding: 80px 5%;
-    min-height: auto;
-  }
-
-  .projects-heading {
-    margin-bottom: 35px;
-  }
-
-  .curved-gallery {
-    gap: 8px;
-  }
-
-  .gallery-stage {
-    height: 430px;
-    perspective: 1000px;
-  }
-
-  .curved-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .curved-card:nth-child(odd) {
-    transform: translateZ(-20px) rotateY(8deg) scale(.96);
-  }
-
-  .curved-card:nth-child(even) {
-    transform: translateZ(-20px) rotateY(-8deg) scale(.96);
-  }
-
-  .card-info {
-    left: 10px;
-    bottom: 12px;
-  }
-
-  .card-info h3 {
-    font-size: 14px;
-  }
-
-  .card-info span {
-    font-size: 7px;
-    letter-spacing: 1px;
-  }
-
-  .gallery-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 22px;
-  }
-}
-
-
 
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
 <header class="navbar">
-    <a href="#" class="logo">EDIT<span>MORA.</span></a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <a href="#home" class="logo">VEDIT<span>MAX.</span></a>
 
-    <button class="theme-toggle" id="themeToggle"
-        aria-label="Switch to light mode">
-    ☀
-</button>
+    <div class="nav-right">
 
-    <nav class="nav-links" id="navLinks">
-        <a href="#home">HOME</a>
-        <a href="#showreel">SHOWREEL</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact" class="nav-contact">LET'S TALK ↗</a>
-    </nav>
+        <button class="theme-toggle" id="themeToggle"
+                aria-label="Switch to light mode">
+            ☀
+        </button>
+
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">HOME</a>
+            <a href="#showreel">SHOWREEL</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact" class="nav-contact">LET'S TALK ↗</a>
+        </nav>
+
+    </div>
+
 </header>
 
-<!-- CAMERA RULER -->
+
+<!-- =====================================
+     CAMERA RULER
+===================================== -->
+
 <aside class="camera-ruler">
+
     <div class="ruler-label">FOCUS</div>
 
     <div class="ruler-scale">
@@ -1684,14 +1119,23 @@ body.light-mode .curved-card {
 
     <div class="ruler-indicator"></div>
     <div class="ruler-bottom">M</div>
+
 </aside>
 
-<!-- HERO -->
+
 <main>
+
+<!-- =====================================
+     HERO
+===================================== -->
+
 <section class="hero" id="home">
 
     <div class="hero-content">
-        <div class="eyebrow">VIDEO EDITOR & VISUAL STORYTELLER</div>
+
+        <div class="eyebrow">
+            VIDEO EDITOR & VISUAL STORYTELLER
+        </div>
 
         <h1>
             FRAMES<br>
@@ -1705,11 +1149,17 @@ body.light-mode .curved-card {
         </p>
 
         <div class="hero-buttons">
+
             <a href="#projects" class="primary-btn">
                 EXPLORE MY WORK <span>↗</span>
             </a>
-            <a href="#about" class="text-btn">DISCOVER MORE ↓</a>
+
+            <a href="#about" class="text-btn">
+                DISCOVER MORE ↓
+            </a>
+
         </div>
+
     </div>
 
     <div class="hero-bottom">
@@ -1719,157 +1169,208 @@ body.light-mode .curved-card {
 
 </section>
 
-<!-- SHOWREEL -->
+
+<!-- =====================================
+     SHOWREEL
+===================================== -->
+
 <section class="showreel" id="showreel">
 
     <div class="section-top">
+
         <div>
             <div class="section-label">01 / THE REEL</div>
             <h2 class="section-title">A glimpse of my world.</h2>
         </div>
+
         <p class="section-note">
             A collection of moments, movements and stories.
         </p>
+
     </div>
 
     <div class="showreel-frame">
-        <a href="#projects" class="play-button" aria-label="Explore projects">▶</a>
-        <div class="showreel-caption">SHOWREEL — 2026</div>
+
+        <a href="#projects" class="play-button"
+           aria-label="Explore projects">
+            ▶
+        </a>
+
+        <div class="showreel-caption">
+            SHOWREEL — 2026
+        </div>
+
     </div>
 
 </section>
 
 
-<!-- PROJECTS 
-<section id="projects" class="projects-section">
+<!-- =====================================
+     IMMERSIVE 3D PROJECT GALLERY
+===================================== -->
 
-    <div class="section-top">
-        <div>
-            <div class="section-label">02 / SELECTED WORK</div>
-            <h2 class="section-title">Made to be seen.</h2>
-        </div>
-        <p class="section-note">
-            Rotate through a collection of creative stories.
-        </p>
-    </div>
+<section class="immersive-projects" id="projects">
 
-    <div class="carousel-wrapper">
+    <div class="immersive-stage">
 
-        <button class="carousel-arrow prev" id="prevProject" aria-label="Previous project">←</button>
-
-        <div class="carousel-scene" id="carouselScene">
-            <div class="project-cube" id="projectCube"></div>
+        <div class="immersive-heading">
+            <span>02 / SELECTED CREATIONS</span>
+            <h2>
+                Work that moves<br>
+                <em>people.</em>
+            </h2>
         </div>
 
-        <button class="carousel-arrow next" id="nextProject" aria-label="Next project">→</button>
 
-    </div>
+        <div class="gallery-orbit" id="galleryOrbit">
 
-    <div class="carousel-footer">
-        <span id="projectCounter">01 / 06</span>
-        <div class="carousel-progress">
-            <div id="progressBar"></div>
+            <!-- PROJECT 01 -->
+
+            <a class="orbit-card"
+               href="https://example.com/project-1"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900"
+                    alt="Cinematic film project">
+
+                <div class="orbit-card-info">
+                    <span>01 / CINEMATIC FILM</span>
+                    <h3>Beyond The Frame</h3>
+                    <small>Explore project ↗</small>
+                </div>
+
+            </a>
+
+
+            <!-- PROJECT 02 -->
+
+            <a class="orbit-card"
+               href="https://example.com/project-2"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900"
+                    alt="Travel film project">
+
+                <div class="orbit-card-info">
+                    <span>02 / TRAVEL FILM</span>
+                    <h3>Chasing Light</h3>
+                    <small>Explore project ↗</small>
+                </div>
+
+            </a>
+
+
+            <!-- PROJECT 03 -->
+
+            <a class="orbit-card"
+               href="https://example.com/project-3"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
+                    alt="Brand commercial project">
+
+                <div class="orbit-card-info">
+                    <span>03 / BRAND FILM</span>
+                    <h3>Visual Identity</h3>
+                    <small>Explore project ↗</small>
+                </div>
+
+            </a>
+
+
+            <!-- PROJECT 04 -->
+
+            <a class="orbit-card"
+               href="https://example.com/project-4"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900"
+                    alt="Short film project">
+
+                <div class="orbit-card-info">
+                    <span>04 / SHORT FILM</span>
+                    <h3>Silent Stories</h3>
+                    <small>Explore project ↗</small>
+                </div>
+
+            </a>
+
+
+            <!-- PROJECT 05 -->
+
+            <a class="orbit-card"
+               href="https://example.com/project-5"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900"
+                    alt="Motion graphics project">
+
+                <div class="orbit-card-info">
+                    <span>05 / MOTION GRAPHICS</span>
+                    <h3>Urban Motion</h3>
+                    <small>Explore project ↗</small>
+                </div>
+
+            </a>
+
+
+            <!-- PROJECT 06 -->
+
+            <a class="orbit-card"
+               href="https://example.com/project-6"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <img
+                    src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900"
+                    alt="Documentary project">
+
+                <div class="orbit-card-info">
+                    <span>06 / DOCUMENTARY</span>
+                    <h3>The Journey</h3>
+                    <small>Explore project ↗</small>
+                </div>
+
+            </a>
+
         </div>
-        <span>DRAG / ROTATE</span>
+
+
+        <div class="immersive-bottom">
+
+            <span>SCROLL TO EXPLORE</span>
+
+            <div class="immersive-progress">
+                <div id="immersiveProgress"></div>
+            </div>
+
+            <span id="immersiveCounter">01 / 06</span>
+
+        </div>
+
+        <div class="immersive-side-note">
+            VEDITMAX — CREATIVE ARCHIVE
+        </div>
+
     </div>
 
 </section>
 
-<!-- PROJECT VIEW MODAL 
-<div class="project-modal" id="projectModal">
-    <div class="modal-content">
-        <button class="modal-close" id="closeModal">✕</button>
-        <div class="modal-image">
-            <img id="modalImage" src="" alt="">
-        </div>
-        <div class="modal-info">
-            <span id="modalCategory"></span>
-            <h2 id="modalTitle"></h2>
-            <p id="modalDescription"></p>
-            <a href="#" id="modalLink" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
-        </div>
-    </div>
-</div>
--->
 
-    
+<!-- =====================================
+     ABOUT
+===================================== -->
 
-<section class="projects-section" id="projects">
-  <div class="projects-heading">
-    <span class="section-tag">SELECTED WORK</span>
-    <h2>My Creative <span>Universe.</span></h2>
-    <p>A collection of visuals, stories and creative experiments.</p>
-  </div>
-
-  <div class="curved-gallery">
-    <button class="gallery-arrow prev" id="galleryPrev" aria-label="Previous projects">‹</button>
-
-    <div class="gallery-stage" id="galleryStage">
-      <div class="curved-grid" id="curvedGrid">
-
-        <a class="curved-card" href="#" target="_blank">
-          <img src="images/project-1.jpg" alt="Project 1">
-          <div class="card-info">
-            <span>01 / BRAND FILM</span>
-            <h3>Visual Stories</h3>
-          </div>
-        </a>
-
-        <a class="curved-card" href="#" target="_blank">
-          <img src="images/project-2.jpg" alt="Project 2">
-          <div class="card-info">
-            <span>02 / COMMERCIAL</span>
-            <h3>Beyond Frames</h3>
-          </div>
-        </a>
-
-        <a class="curved-card" href="#" target="_blank">
-          <img src="images/project-3.jpg" alt="Project 3">
-          <div class="card-info">
-            <span>03 / REELS</span>
-            <h3>Motion Stories</h3>
-          </div>
-        </a>
-
-        <a class="curved-card" href="#" target="_blank">
-          <img src="images/project-4.jpg" alt="Project 4">
-          <div class="card-info">
-            <span>04 / MUSIC VIDEO</span>
-            <h3>Rhythm & Motion</h3>
-          </div>
-        </a>
-
-        <a class="curved-card" href="#" target="_blank">
-          <img src="images/project-5.jpg" alt="Project 5">
-          <div class="card-info">
-            <span>05 / CINEMATIC</span>
-            <h3>Visual Journey</h3>
-          </div>
-        </a>
-
-        <a class="curved-card" href="#" target="_blank">
-          <img src="images/project-6.jpg" alt="Project 6">
-          <div class="card-info">
-            <span>06 / SOCIAL MEDIA</span>
-            <h3>Creative Cuts</h3>
-          </div>
-        </a>
-
-      </div>
-    </div>
-
-    <button class="gallery-arrow next" id="galleryNext" aria-label="Next projects">›</button>
-  </div>
-
-  <div class="gallery-footer">
-    <span>EXPLORE THE COLLECTION</span>
-    <span id="galleryCount">01 — 06</span>
-  </div>
-</section>
-
-
-
-<!-- ABOUT -->
 <section class="about" id="about">
 
     <div class="about-content">
@@ -1877,7 +1378,10 @@ body.light-mode .curved-card {
         <div class="about-image"></div>
 
         <div class="about-text">
-            <div class="section-label">03 / BEHIND THE EDIT</div>
+
+            <div class="section-label">
+                03 / BEHIND THE EDIT
+            </div>
 
             <h2>
                 Not just editing.<br>
@@ -1903,20 +1407,27 @@ body.light-mode .curved-card {
                 <span>VISUAL STORYTELLING</span>
                 <span>REELS & SHORTS</span>
             </div>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- SERVICES -->
+
+<!-- =====================================
+     SERVICES
+===================================== -->
+
 <section id="services">
 
     <div class="section-top">
+
         <div>
             <div class="section-label">04 / WHAT I DO</div>
             <h2 class="section-title">Crafting every frame.</h2>
         </div>
+
     </div>
 
     <div class="services-grid">
@@ -1924,51 +1435,79 @@ body.light-mode .curved-card {
         <div class="service-card">
             <div class="service-icon">✳</div>
             <h3>Video Editing</h3>
-            <p>Professional editing with seamless transitions, pacing and storytelling.</p>
+            <p>
+                Professional editing with seamless transitions,
+                pacing and storytelling.
+            </p>
         </div>
 
         <div class="service-card">
             <div class="service-icon">◉</div>
             <h3>Color Grading</h3>
-            <p>Creating cinematic moods and visual consistency through color.</p>
+            <p>
+                Creating cinematic moods and visual consistency
+                through color.
+            </p>
         </div>
 
         <div class="service-card">
             <div class="service-icon">▤</div>
             <h3>Motion Graphics</h3>
-            <p>Creative motion elements, typography and visual animations.</p>
+            <p>
+                Creative motion elements, typography
+                and visual animations.
+            </p>
         </div>
 
         <div class="service-card">
             <div class="service-icon">▶</div>
             <h3>Social Media Content</h3>
-            <p>Engaging reels, shorts and social media video content.</p>
+            <p>
+                Engaging reels, shorts and social media
+                video content.
+            </p>
         </div>
 
         <div class="service-card">
             <div class="service-icon">✧</div>
             <h3>Brand Films</h3>
-            <p>Visual brand stories that communicate identity and emotion.</p>
+            <p>
+                Visual brand stories that communicate
+                identity and emotion.
+            </p>
         </div>
 
         <div class="service-card">
             <div class="service-icon">⌁</div>
             <h3>Creative Direction</h3>
-            <p>Developing visual concepts and creative approaches for projects.</p>
+            <p>
+                Developing visual concepts and creative
+                approaches for projects.
+            </p>
         </div>
 
     </div>
 
 </section>
 
-<!-- CONTACT -->
+
+<!-- =====================================
+     CONTACT
+===================================== -->
+
 <section class="contact" id="contact">
 
     <div class="section-label">05 / HAVE A PROJECT?</div>
 
-    <h2>LET'S MAKE<br>SOMETHING<br>UNFORGETTABLE.</h2>
+    <h2>
+        LET'S MAKE<br>
+        SOMETHING<br>
+        <span>UNFORGETTABLE.</span>
+    </h2>
 
-    <p>Have a story to tell? Let's bring it to life.</p>
+    <p>
+        Have a story to tell? Let's bring it to life.
+    </p>
 
     <a href="mailto:hello@example.com" class="contact-btn">
         START A CONVERSATION ↗
@@ -1978,255 +1517,74 @@ body.light-mode .curved-card {
 
 </main>
 
-<!-- FOOTER -->
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
 <footer>
-    <a href="#" class="footer-logo">EDITMORA.</a>
+
+    <a href="#home" class="footer-logo">
+        VEDIT<span>MAX.</span>
+    </a>
+
     <span>DESIGNED TO TELL STORIES.</span>
+
     <span>© 2026 ALL RIGHTS RESERVED.</span>
+
 </footer>
 
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
 <script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
 
-menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+/* -------------------------------------
+   1. MOBILE NAVIGATION
+------------------------------------- */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    navLinks.classList.toggle("open");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("open") ? "✕" : "☰";
+
 });
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.textContent = '☰';
-    });
-});
-</script>
+document.querySelectorAll(".nav-links a").forEach(link => {
 
-    <script>
-        
-const projects = [
-    {
-        title: "Beyond The Frame",
-        category: "CINEMATIC FILM",
-        year: "2026",
-        image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000",
-        description: "A cinematic visual storytelling project with creative editing and color grading.",
-        link: "#"
-    },
-    {
-        title: "Chasing Light",
-        category: "TRAVEL FILM",
-        year: "2026",
-        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000",
-        description: "A creative travel film capturing beautiful moments and landscapes.",
-        link: "#"
-    },
-    {
-        title: "Visual Identity",
-        category: "BRAND COMMERCIAL",
-        year: "2026",
-        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000",
-        description: "A brand-focused commercial editing project.",
-        link: "#"
-    },
-    {
-        title: "Silent Stories",
-        category: "SHORT FILM",
-        year: "2026",
-        image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000",
-        description: "An experimental short film with cinematic editing.",
-        link: "#"
-    },
-    {
-        title: "Urban Motion",
-        category: "MOTION GRAPHICS",
-        year: "2026",
-        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000",
-        description: "A visual motion experiment combining rhythm and movement.",
-        link: "#"
-    },
-    {
-        title: "The Journey",
-        category: "DOCUMENTARY",
-        year: "2026",
-        image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000",
-        description: "A documentary-style visual storytelling experience.",
-        link: "#"
-    }
-];
+    link.addEventListener("click", () => {
 
-const cube = document.getElementById("projectCube");
-const scene = document.getElementById("carouselScene");
-const counter = document.getElementById("projectCounter");
-const progress = document.getElementById("progressBar");
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
 
-const modal = document.getElementById("projectModal");
-const modalImage = document.getElementById("modalImage");
-const modalTitle = document.getElementById("modalTitle");
-const modalCategory = document.getElementById("modalCategory");
-const modalDescription = document.getElementById("modalDescription");
-const modalLink = document.getElementById("modalLink");
-
-let current = 0;
-let angle = 0;
-let startX = 0;
-
-const total = projects.length;
-const faceAngle = 360 / total;
-
-function createCube() {
-    cube.innerHTML = "";
-
-    const width = scene.clientWidth;
-    const depth = width / (2 * Math.tan(Math.PI / total));
-
-    projects.forEach((project, index) => {
-        const face = document.createElement("div");
-        face.className = "cube-face";
-
-        face.style.width = width + "px";
-        face.style.height = width + "px";
-
-        face.style.transform =
-            `rotateY(${index * faceAngle}deg) translateZ(${depth}px)`;
-
-        face.innerHTML = `
-            <img src="${project.image}" alt="${project.title}">
-            <div class="cube-overlay">
-                <span class="cube-number">
-                    PROJECT / ${String(index + 1).padStart(3, "0")}
-                </span>
-                <div class="cube-details">
-                    <h3>${project.title}</h3>
-                    <p>${project.category} / ${project.year}</p>
-                </div>
-                <span class="cube-open">↗</span>
-            </div>
-        `;
-
-        face.addEventListener("click", () => openProject(index));
-
-        cube.appendChild(face);
     });
 
-    updateCube();
-}
-
-function updateCube() {
-    cube.style.transform = `translateZ(-${scene.clientWidth / (2 * Math.tan(Math.PI / total))}px) rotateY(${-current * faceAngle}deg)`;
-
-    counter.textContent =
-        `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-
-    progress.style.width = `${((current + 1) / total) * 100}%`;
-}
-
-function nextProject() {
-    current = (current + 1) % total;
-    updateCube();
-}
-
-function prevProject() {
-    current = (current - 1 + total) % total;
-    updateCube();
-}
-
-document.getElementById("nextProject")
-    .addEventListener("click", nextProject);
-
-document.getElementById("prevProject")
-    .addEventListener("click", prevProject);
-
-function openProject(index) {
-    const project = projects[index];
-
-    modalImage.src = project.image;
-    modalImage.alt = project.title;
-    modalTitle.textContent = project.title;
-    modalCategory.textContent = project.category + " / " + project.year;
-    modalDescription.textContent = project.description;
-    modalLink.href = project.link;
-
-    modal.classList.add("active");
-    document.body.style.overflow = "hidden";
-}
-
-function closeProject() {
-    modal.classList.remove("active");
-    document.body.style.overflow = "";
-}
-
-document.getElementById("closeModal")
-    .addEventListener("click", closeProject);
-
-modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeProject();
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") nextProject();
-    if (e.key === "ArrowLeft") prevProject();
-    if (e.key === "Escape") closeProject();
 });
 
 
-        
-// MOUSE WHEEL ROTATION
-let wheelLocked = false;
-
-scene.addEventListener("wheel", (e) => {
-    e.preventDefault();
-
-    if (wheelLocked) return;
-
-    wheelLocked = true;
-
-    if (e.deltaY > 0) {
-        nextProject();
-    } else {
-        prevProject();
-    }
-
-    setTimeout(() => {
-        wheelLocked = false;
-    }, 900);
-
-}, { passive: false });
-
-
-// Touch swipe
-scene.addEventListener("touchstart", (e) => {
-    startX = e.touches[0].clientX;
-}, { passive: true });
-
-scene.addEventListener("touchend", (e) => {
-    const difference = e.changedTouches[0].clientX - startX;
-
-    if (difference < -40) nextProject();
-    if (difference > 40) prevProject();
-}, { passive: true });
-
-// Recalculate on resize
-window.addEventListener("resize", createCube);
-
-createCube();
-
-    </script>
-
-    <script>
-
-        // DAY / NIGHT MODE
+/* -------------------------------------
+   2. DAY / NIGHT MODE
+------------------------------------- */
 
 const themeToggle = document.getElementById("themeToggle");
 
-const savedTheme = localStorage.getItem("portfolio-theme");
+const savedTheme = localStorage.getItem("veditmax-theme");
 
 if (savedTheme === "light") {
     document.body.classList.add("light-mode");
 }
 
 function updateThemeButton() {
-    const isLight = document.body.classList.contains("light-mode");
+
+    const isLight =
+        document.body.classList.contains("light-mode");
 
     themeToggle.textContent = isLight ? "☾" : "☀";
 
@@ -2234,120 +1592,155 @@ function updateThemeButton() {
         "aria-label",
         isLight ? "Switch to night mode" : "Switch to day mode"
     );
+
 }
 
 updateThemeButton();
 
 themeToggle.addEventListener("click", () => {
+
     document.body.classList.toggle("light-mode");
 
-    const theme = document.body.classList.contains("light-mode")
-        ? "light"
-        : "dark";
+    const theme =
+        document.body.classList.contains("light-mode")
+            ? "light"
+            : "dark";
 
-    localStorage.setItem("portfolio-theme", theme);
+    localStorage.setItem("veditmax-theme", theme);
 
     updateThemeButton();
+
 });
-    </script>
 
-    <script>
-        
-/* ===== SCROLL-DRIVEN VIDEO TIMELINE ===== */
 
-const timelineSection = document.querySelector(".projects-section");
-const timelineTrack = document.querySelector("#timelineTrack");
-const timelineProgress = document.querySelector("#timelineProgress");
+/* -------------------------------------
+   3. IMMERSIVE 3D PROJECT GALLERY
+------------------------------------- */
 
-function updateTimeline() {
-    if (!timelineSection || !timelineTrack) return;
+const orbit = document.getElementById("galleryOrbit");
 
-    const sectionTop = timelineSection.getBoundingClientRect().top;
+const projectCards = [
+    ...document.querySelectorAll(".orbit-card")
+];
+
+const projectSection =
+    document.getElementById("projects");
+
+const progressBar =
+    document.getElementById("immersiveProgress");
+
+const counter =
+    document.getElementById("immersiveCounter");
+
+const projectTotal = projectCards.length;
+
+let galleryRadius = 0;
+let ticking = false;
+
+
+/* Arrange cards around a 3D circle */
+
+function arrangeGallery() {
+
+    if (!projectCards.length) return;
+
+    const cardWidth =
+        projectCards[0].getBoundingClientRect().width;
+
+    galleryRadius =
+        cardWidth / (2 * Math.tan(Math.PI / projectTotal));
+
+    projectCards.forEach((card, index) => {
+
+        const angle = (360 / projectTotal) * index;
+
+        card.style.transform = `
+            translate(-50%, -50%)
+            rotateY(${angle}deg)
+            translateZ(${galleryRadius}px)
+        `;
+
+    });
+
+    updateGallery();
+
+}
+
+
+/* Rotate gallery based on page scroll */
+
+function updateGallery() {
+
+    const rect =
+        projectSection.getBoundingClientRect();
+
     const scrollDistance =
-        timelineSection.offsetHeight - window.innerHeight;
+        projectSection.offsetHeight - window.innerHeight;
+
+    if (scrollDistance <= 0) return;
 
     const progress = Math.min(
         1,
-        Math.max(0, -sectionTop / scrollDistance)
+        Math.max(0, -rect.top / scrollDistance)
     );
 
-    const maxMovement =
-        timelineTrack.scrollWidth - window.innerWidth * 0.93;
+    const rotation = progress * 360;
 
-    timelineTrack.style.transform =
-        `translate3d(${-maxMovement * progress}px, 0, 0)`;
+    orbit.style.transform =
+        `rotateY(${-rotation}deg)`;
 
-    if (timelineProgress) {
-        timelineProgress.style.width = `${progress * 100}%`;
+    progressBar.style.width =
+        `${progress * 100}%`;
+
+    const activeIndex = Math.min(
+        projectTotal,
+        Math.floor(progress * projectTotal) + 1
+    );
+
+    counter.textContent =
+        `${String(activeIndex).padStart(2, "0")} / ${String(projectTotal).padStart(2, "0")}`;
+
+    ticking = false;
+
+}
+
+
+/* Efficient scroll updates */
+
+function requestGalleryUpdate() {
+
+    if (!ticking) {
+
+        requestAnimationFrame(updateGallery);
+
+        ticking = true;
+
     }
+
 }
 
-window.addEventListener("scroll", updateTimeline, { passive: true });
-window.addEventListener("resize", updateTimeline);
+window.addEventListener(
+    "scroll",
+    requestGalleryUpdate,
+    { passive: true }
+);
 
-window.addEventListener("load", updateTimeline);
-updateTimeline();
+window.addEventListener(
+    "resize",
+    arrangeGallery
+);
 
-    </script>
+window.addEventListener(
+    "load",
+    arrangeGallery
+);
 
-    <script>
 
-        
-const curvedGrid = document.getElementById("curvedGrid");
-const galleryStage = document.getElementById("galleryStage");
-const galleryCount = document.getElementById("galleryCount");
+/* Initialize */
 
-let galleryRotation = 0;
-let galleryIndex = 1;
-let startX = 0;
+arrangeGallery();
 
-function rotateGallery(direction) {
-  galleryRotation += direction * 12;
-  galleryIndex += direction;
-
-  if (galleryIndex > 6) galleryIndex = 1;
-  if (galleryIndex < 1) galleryIndex = 6;
-
-  curvedGrid.style.transform = `rotateY(${galleryRotation}deg)`;
-
-  galleryCount.textContent =
-    String(galleryIndex).padStart(2, "0") + " — 06";
-}
-
-document.getElementById("galleryNext").addEventListener("click", () => {
-  rotateGallery(-1);
-});
-
-document.getElementById("galleryPrev").addEventListener("click", () => {
-  rotateGallery(1);
-});
-
-// Mouse wheel rotation
-galleryStage.addEventListener("wheel", (event) => {
-  event.preventDefault();
-
-  if (event.deltaY > 0) {
-    rotateGallery(-1);
-  } else {
-    rotateGallery(1);
-  }
-}, { passive: false });
-
-// Touch swipe
-galleryStage.addEventListener("touchstart", (event) => {
-  startX = event.touches[0].clientX;
-}, { passive: true });
-
-galleryStage.addEventListener("touchend", (event) => {
-  const endX = event.changedTouches[0].clientX;
-  const difference = endX - startX;
-
-  if (Math.abs(difference) > 45) {
-    rotateGallery(difference > 0 ? 1 : -1);
-  }
-}, { passive: true });
-
-    </script>
+</script>
 
 </body>
 </html>
