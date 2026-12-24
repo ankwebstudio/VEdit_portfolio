@@ -1134,6 +1134,258 @@ body {
     }
 }
 
+    
+/* ===== VIDEO EDITING TIMELINE ===== */
+
+.projects-section {
+    position: relative;
+    width: 100%;
+    height: 220vh;
+    padding: 0 !important;
+    background: var(--bg);
+    overflow: clip;
+}
+
+.timeline-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 70px 0 45px;
+}
+
+.timeline-heading {
+    width: 100%;
+    padding: 0 7%;
+    margin-bottom: 55px;
+    z-index: 2;
+}
+
+.timeline-heading .eyebrow {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.timeline-heading h2 {
+    color: var(--white);
+    font-size: clamp(36px, 6vw, 76px);
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -3px;
+}
+
+.timeline-heading h2 span {
+    color: var(--pink);
+}
+
+.timeline-window {
+    width: 100%;
+    overflow: visible;
+    padding-left: 7%;
+}
+
+.timeline-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: max-content;
+    will-change: transform;
+    transform: translateX(0);
+}
+
+.timeline-clip {
+    position: relative;
+    flex: 0 0 390px;
+    width: 390px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color .3s ease, transform .3s ease;
+}
+
+.timeline-clip:hover {
+    border-color: var(--pink);
+    transform: translateY(-8px);
+}
+
+.clip-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.clip-top .clip-number {
+    color: var(--pink);
+}
+
+.clip-thumbnail {
+    height: 220px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 70% 30%, rgba(236, 72, 153, .7), transparent 35%),
+        linear-gradient(135deg, #1A0B2E, #7C3AED);
+}
+
+.clip-thumbnail::after {
+    content: "▶";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    color: white;
+    font-size: 17px;
+    padding-left: 3px;
+    background: rgba(26,11,46,.35);
+    backdrop-filter: blur(8px);
+    transition: transform .3s ease, background .3s ease;
+}
+
+.timeline-clip:hover .clip-thumbnail::after {
+    transform: scale(1.15);
+    background: var(--pink);
+}
+
+.clip-thumbnail img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.clip-info {
+    padding: 17px 5px 8px;
+}
+
+.clip-info h3 {
+    color: var(--white);
+    font-size: 20px;
+    margin: 0 0 7px;
+}
+
+.clip-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.clip-track {
+    display: flex;
+    gap: 4px;
+    margin-top: 15px;
+    height: 5px;
+}
+
+.clip-track span {
+    flex: 1;
+    border-radius: 5px;
+    background: var(--accent);
+}
+
+.clip-track span:nth-child(2) {
+    background: var(--pink);
+}
+
+.timeline-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 7%;
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.timeline-progress {
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.timeline-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--pink);
+}
+
+.timeline-hint {
+    color: var(--lavender);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .projects-section {
+        height: 190vh;
+    }
+
+    .timeline-stage {
+        padding: 60px 0 30px;
+    }
+
+    .timeline-heading {
+        margin-bottom: 35px;
+        padding: 0 6%;
+    }
+
+    .timeline-heading h2 {
+        letter-spacing: -1.5px;
+    }
+
+    .timeline-window {
+        padding-left: 6%;
+    }
+
+    .timeline-track {
+        gap: 16px;
+    }
+
+    .timeline-clip {
+        flex-basis: 78vw;
+        width: 78vw;
+    }
+
+    .clip-thumbnail {
+        height: 190px;
+    }
+
+    .timeline-footer {
+        padding: 0 6%;
+        margin-top: 30px;
+        font-size: 8px;
+    }
+
+    .timeline-hint {
+        display: none;
+    }
+}
+
+
 </style>
 </head>
 
@@ -1238,7 +1490,7 @@ body {
 </section>
 
 
-<!-- PROJECTS -->
+<!-- PROJECTS 
 <section id="projects" class="projects-section">
 
     <div class="section-top">
@@ -1273,7 +1525,7 @@ body {
 
 </section>
 
-<!-- PROJECT VIEW MODAL -->
+<!-- PROJECT VIEW MODAL 
 <div class="project-modal" id="projectModal">
     <div class="modal-content">
         <button class="modal-close" id="closeModal">✕</button>
@@ -1288,6 +1540,150 @@ body {
         </div>
     </div>
 </div>
+-->
+
+    
+<section class="projects-section" id="projects">
+
+    <div class="timeline-stage">
+
+        <div class="timeline-heading">
+            <p class="eyebrow">Selected Works / 2026</p>
+            <h2>Projects in <span>Motion.</span></h2>
+        </div>
+
+        <div class="timeline-window">
+            <div class="timeline-track" id="timelineTrack">
+
+                <article class="timeline-clip"
+                    onclick="window.open('YOUR_VIDEO_LINK_1', '_blank')">
+                    <div class="clip-top">
+                        <span class="clip-number">01 / PROJECT</span>
+                        <span>00:01:24</span>
+                    </div>
+                    <div class="clip-thumbnail">
+                        <!-- Add your thumbnail image here -->
+                        <!-- <img src="images/project-1.jpg" alt="Project 1"> -->
+                    </div>
+                    <div class="clip-info">
+                        <h3>Brand Commercial</h3>
+                        <p>Commercial Editing · Color Grading</p>
+                        <div class="clip-track">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-clip"
+                    onclick="window.open('YOUR_VIDEO_LINK_2', '_blank')">
+                    <div class="clip-top">
+                        <span class="clip-number">02 / PROJECT</span>
+                        <span>00:02:10</span>
+                    </div>
+                    <div class="clip-thumbnail">
+                        <!-- <img src="images/project-2.jpg" alt="Project 2"> -->
+                    </div>
+                    <div class="clip-info">
+                        <h3>Travel Film</h3>
+                        <p>Cinematic Editing · Storytelling</p>
+                        <div class="clip-track">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-clip"
+                    onclick="window.open('YOUR_VIDEO_LINK_3', '_blank')">
+                    <div class="clip-top">
+                        <span class="clip-number">03 / PROJECT</span>
+                        <span>00:00:58</span>
+                    </div>
+                    <div class="clip-thumbnail">
+                        <!-- <img src="images/project-3.jpg" alt="Project 3"> -->
+                    </div>
+                    <div class="clip-info">
+                        <h3>Social Media Reel</h3>
+                        <p>Reels · Motion Graphics</p>
+                        <div class="clip-track">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-clip"
+                    onclick="window.open('YOUR_VIDEO_LINK_4', '_blank')">
+                    <div class="clip-top">
+                        <span class="clip-number">04 / PROJECT</span>
+                        <span>00:01:35</span>
+                    </div>
+                    <div class="clip-thumbnail">
+                        <!-- <img src="images/project-4.jpg" alt="Project 4"> -->
+                    </div>
+                    <div class="clip-info">
+                        <h3>Music Video</h3>
+                        <p>Music Editing · Visual Effects</p>
+                        <div class="clip-track">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-clip"
+                    onclick="window.open('YOUR_VIDEO_LINK_5', '_blank')">
+                    <div class="clip-top">
+                        <span class="clip-number">05 / PROJECT</span>
+                        <span>00:01:12</span>
+                    </div>
+                    <div class="clip-thumbnail">
+                        <!-- <img src="images/project-5.jpg" alt="Project 5"> -->
+                    </div>
+                    <div class="clip-info">
+                        <h3>Product Showcase</h3>
+                        <p>Product Editing · Color Grading</p>
+                        <div class="clip-track">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="timeline-clip"
+                    onclick="window.open('YOUR_VIDEO_LINK_6', '_blank')">
+                    <div class="clip-top">
+                        <span class="clip-number">06 / PROJECT</span>
+                        <span>00:02:05</span>
+                    </div>
+                    <div class="clip-thumbnail">
+                        <!-- <img src="images/project-6.jpg" alt="Project 6"> -->
+                    </div>
+                    <div class="clip-info">
+                        <h3>Event Highlights</h3>
+                        <p>Event Film · Cinematic Editing</p>
+                        <div class="clip-track">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <div class="timeline-footer">
+            <span>Timeline 01 — 06</span>
+            <div class="timeline-progress">
+                <div class="timeline-progress-bar"
+                    id="timelineProgress"></div>
+            </div>
+            <span class="timeline-hint">SCROLL TO EXPLORE →</span>
+        </div>
+
+    </div>
+</section>
 
 
 <!-- ABOUT -->
@@ -1670,6 +2066,45 @@ themeToggle.addEventListener("click", () => {
 
     updateThemeButton();
 });
+    </script>
+
+    <script>
+        
+/* ===== SCROLL-DRIVEN VIDEO TIMELINE ===== */
+
+const timelineSection = document.querySelector(".projects-section");
+const timelineTrack = document.querySelector("#timelineTrack");
+const timelineProgress = document.querySelector("#timelineProgress");
+
+function updateTimeline() {
+    if (!timelineSection || !timelineTrack) return;
+
+    const sectionTop = timelineSection.getBoundingClientRect().top;
+    const scrollDistance =
+        timelineSection.offsetHeight - window.innerHeight;
+
+    const progress = Math.min(
+        1,
+        Math.max(0, -sectionTop / scrollDistance)
+    );
+
+    const maxMovement =
+        timelineTrack.scrollWidth - window.innerWidth * 0.93;
+
+    timelineTrack.style.transform =
+        `translate3d(${-maxMovement * progress}px, 0, 0)`;
+
+    if (timelineProgress) {
+        timelineProgress.style.width = `${progress * 100}%`;
+    }
+}
+
+window.addEventListener("scroll", updateTimeline, { passive: true });
+window.addEventListener("resize", updateTimeline);
+
+window.addEventListener("load", updateTimeline);
+updateTimeline();
+
     </script>
 
 </body>
