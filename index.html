@@ -740,6 +740,299 @@ footer {
         text-align: center;
     }
 }
+
+    
+/* 3D PROJECT CAROUSEL */
+
+.projects-section {
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+.carousel-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 70px auto 45px;
+}
+
+.carousel-scene {
+    width: 340px;
+    height: 340px;
+    perspective: 1000px;
+    position: relative;
+    touch-action: pan-y;
+}
+
+.project-cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.cube-face {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    overflow: hidden;
+    background: #202020;
+    border: 1px solid rgba(255,255,255,.2);
+    backface-visibility: hidden;
+    cursor: pointer;
+}
+
+.cube-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+    filter: brightness(.75);
+}
+
+.cube-face:hover img {
+    transform: scale(1.07);
+    filter: brightness(1);
+}
+
+.cube-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.35),
+        transparent 35%,
+        rgba(0,0,0,.85)
+    );
+}
+
+.cube-number {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+}
+
+.cube-details h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.cube-details p {
+    font-family: var(--mono);
+    color: #ccc;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.cube-open {
+    position: absolute;
+    right: 20px;
+    bottom: 22px;
+    width: 38px;
+    height: 38px;
+    background: var(--accent);
+    color: #111;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.carousel-arrow {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.carousel-arrow:hover {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+}
+
+.carousel-footer {
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.carousel-progress {
+    flex: 1;
+    height: 2px;
+    background: #333;
+}
+
+.carousel-progress div {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width .4s;
+}
+
+/* PROJECT MODAL */
+
+.project-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.9);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.project-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: min(850px, 100%);
+    background: #191919;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    animation: modalIn .35s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-image {
+    min-height: 400px;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding: 55px 35px;
+    align-self: center;
+}
+
+.modal-info span {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.modal-info h2 {
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.modal-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.modal-info a {
+    display: inline-block;
+    background: var(--accent);
+    color: #111;
+    padding: 14px 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 5;
+    width: 35px;
+    height: 35px;
+    background: #252525;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    .carousel-wrapper {
+        gap: 10px;
+        margin: 45px auto 35px;
+    }
+
+    .carousel-scene {
+        width: min(250px, 65vw);
+        height: min(250px, 65vw);
+    }
+
+    .cube-face {
+        width: min(250px, 65vw);
+        height: min(250px, 65vw);
+    }
+
+    .cube-details h3 {
+        font-size: 18px;
+    }
+
+    .carousel-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+
+    .carousel-footer {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .modal-image {
+        min-height: 220px;
+        height: 220px;
+    }
+
+    .modal-info {
+        padding: 25px;
+    }
+
+    .modal-info h2 {
+        font-size: 25px;
+    }
+}
+
 </style>
 </head>
 
@@ -838,8 +1131,9 @@ footer {
 
 </section>
 
+
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" class="projects-section">
 
     <div class="section-top">
         <div>
@@ -847,75 +1141,48 @@ footer {
             <h2 class="section-title">Made to be seen.</h2>
         </div>
         <p class="section-note">
-            Selected creative projects and visual experiments.
+            Rotate through a collection of creative stories.
         </p>
     </div>
 
-    <div class="projects-grid">
+    <div class="carousel-wrapper">
 
-        <article class="project-card">
-            <div class="project-image">
-                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000" alt="Cinematic landscape film project">
-                <span class="project-number">PROJECT / 001</span>
-                <span class="project-arrow">↗</span>
-            </div>
-            <div class="project-info">
-                <div>
-                    <h3>Beyond The Frame</h3>
-                    <p>CINEMATIC FILM / COLOR GRADING</p>
-                </div>
-                <span class="project-year">2026</span>
-            </div>
-        </article>
+        <button class="carousel-arrow prev" id="prevProject" aria-label="Previous project">←</button>
 
-        <article class="project-card">
-            <div class="project-image">
-                <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000" alt="Creative travel video project">
-                <span class="project-number">PROJECT / 002</span>
-                <span class="project-arrow">↗</span>
-            </div>
-            <div class="project-info">
-                <div>
-                    <h3>Chasing Light</h3>
-                    <p>TRAVEL FILM / STORYTELLING</p>
-                </div>
-                <span class="project-year">2026</span>
-            </div>
-        </article>
+        <div class="carousel-scene" id="carouselScene">
+            <div class="project-cube" id="projectCube"></div>
+        </div>
 
-        <article class="project-card">
-            <div class="project-image">
-                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000" alt="Brand commercial project">
-                <span class="project-number">PROJECT / 003</span>
-                <span class="project-arrow">↗</span>
-            </div>
-            <div class="project-info">
-                <div>
-                    <h3>Visual Identity</h3>
-                    <p>BRAND FILM / COMMERCIAL</p>
-                </div>
-                <span class="project-year">2026</span>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <div class="project-image">
-                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000" alt="Creative short film project">
-                <span class="project-number">PROJECT / 004</span>
-                <span class="project-arrow">↗</span>
-            </div>
-            <div class="project-info">
-                <div>
-                    <h3>Silent Stories</h3>
-                    <p>SHORT FILM / EDITING</p>
-                </div>
-                <span class="project-year">2026</span>
-            </div>
-        </article>
+        <button class="carousel-arrow next" id="nextProject" aria-label="Next project">→</button>
 
     </div>
 
+    <div class="carousel-footer">
+        <span id="projectCounter">01 / 06</span>
+        <div class="carousel-progress">
+            <div id="progressBar"></div>
+        </div>
+        <span>DRAG / ROTATE</span>
+    </div>
+
 </section>
+
+<!-- PROJECT VIEW MODAL -->
+<div class="project-modal" id="projectModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">✕</button>
+        <div class="modal-image">
+            <img id="modalImage" src="" alt="">
+        </div>
+        <div class="modal-info">
+            <span id="modalCategory"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <a href="#" id="modalLink" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>
+        </div>
+    </div>
+</div>
+
 
 <!-- ABOUT -->
 <section class="about" id="about">
@@ -1049,6 +1316,192 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 </script>
+
+    <script>
+        
+const projects = [
+    {
+        title: "Beyond The Frame",
+        category: "CINEMATIC FILM",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000",
+        description: "A cinematic visual storytelling project with creative editing and color grading.",
+        link: "#"
+    },
+    {
+        title: "Chasing Light",
+        category: "TRAVEL FILM",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000",
+        description: "A creative travel film capturing beautiful moments and landscapes.",
+        link: "#"
+    },
+    {
+        title: "Visual Identity",
+        category: "BRAND COMMERCIAL",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000",
+        description: "A brand-focused commercial editing project.",
+        link: "#"
+    },
+    {
+        title: "Silent Stories",
+        category: "SHORT FILM",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000",
+        description: "An experimental short film with cinematic editing.",
+        link: "#"
+    },
+    {
+        title: "Urban Motion",
+        category: "MOTION GRAPHICS",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000",
+        description: "A visual motion experiment combining rhythm and movement.",
+        link: "#"
+    },
+    {
+        title: "The Journey",
+        category: "DOCUMENTARY",
+        year: "2026",
+        image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000",
+        description: "A documentary-style visual storytelling experience.",
+        link: "#"
+    }
+];
+
+const cube = document.getElementById("projectCube");
+const scene = document.getElementById("carouselScene");
+const counter = document.getElementById("projectCounter");
+const progress = document.getElementById("progressBar");
+
+const modal = document.getElementById("projectModal");
+const modalImage = document.getElementById("modalImage");
+const modalTitle = document.getElementById("modalTitle");
+const modalCategory = document.getElementById("modalCategory");
+const modalDescription = document.getElementById("modalDescription");
+const modalLink = document.getElementById("modalLink");
+
+let current = 0;
+let angle = 0;
+let startX = 0;
+
+const total = projects.length;
+const faceAngle = 360 / total;
+
+function createCube() {
+    cube.innerHTML = "";
+
+    const width = scene.clientWidth;
+    const depth = width / (2 * Math.tan(Math.PI / total));
+
+    projects.forEach((project, index) => {
+        const face = document.createElement("div");
+        face.className = "cube-face";
+
+        face.style.width = width + "px";
+        face.style.height = width + "px";
+
+        face.style.transform =
+            `rotateY(${index * faceAngle}deg) translateZ(${depth}px)`;
+
+        face.innerHTML = `
+            <img src="${project.image}" alt="${project.title}">
+            <div class="cube-overlay">
+                <span class="cube-number">
+                    PROJECT / ${String(index + 1).padStart(3, "0")}
+                </span>
+                <div class="cube-details">
+                    <h3>${project.title}</h3>
+                    <p>${project.category} / ${project.year}</p>
+                </div>
+                <span class="cube-open">↗</span>
+            </div>
+        `;
+
+        face.addEventListener("click", () => openProject(index));
+
+        cube.appendChild(face);
+    });
+
+    updateCube();
+}
+
+function updateCube() {
+    cube.style.transform = `translateZ(-${scene.clientWidth / (2 * Math.tan(Math.PI / total))}px) rotateY(${-current * faceAngle}deg)`;
+
+    counter.textContent =
+        `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+    progress.style.width = `${((current + 1) / total) * 100}%`;
+}
+
+function nextProject() {
+    current = (current + 1) % total;
+    updateCube();
+}
+
+function prevProject() {
+    current = (current - 1 + total) % total;
+    updateCube();
+}
+
+document.getElementById("nextProject")
+    .addEventListener("click", nextProject);
+
+document.getElementById("prevProject")
+    .addEventListener("click", prevProject);
+
+function openProject(index) {
+    const project = projects[index];
+
+    modalImage.src = project.image;
+    modalImage.alt = project.title;
+    modalTitle.textContent = project.title;
+    modalCategory.textContent = project.category + " / " + project.year;
+    modalDescription.textContent = project.description;
+    modalLink.href = project.link;
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProject() {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("closeModal")
+    .addEventListener("click", closeProject);
+
+modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeProject();
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") nextProject();
+    if (e.key === "ArrowLeft") prevProject();
+    if (e.key === "Escape") closeProject();
+});
+
+// Touch swipe
+scene.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+}, { passive: true });
+
+scene.addEventListener("touchend", (e) => {
+    const difference = e.changedTouches[0].clientX - startX;
+
+    if (difference < -40) nextProject();
+    if (difference > 40) prevProject();
+}, { passive: true });
+
+// Recalculate on resize
+window.addEventListener("resize", createCube);
+
+createCube();
+
+    </script>
 
 </body>
 </html>
