@@ -1385,6 +1385,256 @@ body {
     }
 }
 
+    
+/* ===== 3D CURVED PROJECT GALLERY ===== */
+
+.projects-section {
+  width: 100%;
+  min-height: 850px;
+  padding: 110px 5%;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+}
+
+.projects-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-tag {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.projects-heading h2 {
+  color: var(--white);
+  font-size: clamp(36px, 5vw, 65px);
+  margin: 15px 0;
+}
+
+.projects-heading h2 span {
+  color: var(--pink);
+}
+
+.projects-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.curved-gallery {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+.gallery-stage {
+  width: min(100%, 1050px);
+  height: 510px;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.curved-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 22px;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.2,.75,.25,1);
+}
+
+.curved-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid rgba(202,181,253,.2);
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  transform-style: preserve-3d;
+  transition:
+    transform .7s ease,
+    box-shadow .7s ease,
+    border-color .7s ease;
+  text-decoration: none;
+}
+
+.curved-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s ease;
+}
+
+.curved-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(15,5,30,.95) 0%,
+    rgba(15,5,30,.15) 55%,
+    transparent 100%
+  );
+}
+
+.card-info {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 15px;
+  bottom: 20px;
+  color: #fff;
+}
+
+.card-info span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #CAB5FD;
+}
+
+.card-info h3 {
+  font-size: 20px;
+  margin: 8px 0 0;
+  color: #fff;
+}
+
+.curved-card:hover {
+  transform: translateY(-12px) scale(1.04) !important;
+  border-color: #EC4899;
+  box-shadow: 0 25px 60px rgba(124,58,237,.35);
+  z-index: 5;
+}
+
+.curved-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Curved 3D arrangement */
+
+.curved-card:nth-child(1),
+.curved-card:nth-child(4) {
+  transform: translateZ(-55px) rotateY(13deg) scale(.94);
+}
+
+.curved-card:nth-child(2),
+.curved-card:nth-child(5) {
+  transform: translateZ(65px) scale(1.04);
+  z-index: 2;
+}
+
+.curved-card:nth-child(3),
+.curved-card:nth-child(6) {
+  transform: translateZ(-55px) rotateY(-13deg) scale(.94);
+}
+
+.gallery-arrow {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid rgba(202,181,253,.35);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--white);
+  font-size: 30px;
+  cursor: pointer;
+  transition: .3s ease;
+  z-index: 5;
+}
+
+.gallery-arrow:hover {
+  background: #7C3AED;
+  border-color: #EC4899;
+  transform: scale(1.1);
+}
+
+.gallery-footer {
+  max-width: 1050px;
+  margin: 25px auto 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Light mode */
+
+body.light-mode .curved-card {
+  border-color: rgba(26,11,46,.15);
+  box-shadow: 0 20px 45px rgba(26,11,46,.12);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .projects-section {
+    padding: 80px 5%;
+    min-height: auto;
+  }
+
+  .projects-heading {
+    margin-bottom: 35px;
+  }
+
+  .curved-gallery {
+    gap: 8px;
+  }
+
+  .gallery-stage {
+    height: 430px;
+    perspective: 1000px;
+  }
+
+  .curved-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .curved-card:nth-child(odd) {
+    transform: translateZ(-20px) rotateY(8deg) scale(.96);
+  }
+
+  .curved-card:nth-child(even) {
+    transform: translateZ(-20px) rotateY(-8deg) scale(.96);
+  }
+
+  .card-info {
+    left: 10px;
+    bottom: 12px;
+  }
+
+  .card-info h3 {
+    font-size: 14px;
+  }
+
+  .card-info span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .gallery-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+}
+
+
 
 </style>
 </head>
@@ -1543,147 +1793,80 @@ body {
 -->
 
     
+
 <section class="projects-section" id="projects">
+  <div class="projects-heading">
+    <span class="section-tag">SELECTED WORK</span>
+    <h2>My Creative <span>Universe.</span></h2>
+    <p>A collection of visuals, stories and creative experiments.</p>
+  </div>
 
-    <div class="timeline-stage">
+  <div class="curved-gallery">
+    <button class="gallery-arrow prev" id="galleryPrev" aria-label="Previous projects">‹</button>
 
-        <div class="timeline-heading">
-            <p class="eyebrow">Selected Works / 2026</p>
-            <h2>Projects in <span>Motion.</span></h2>
-        </div>
+    <div class="gallery-stage" id="galleryStage">
+      <div class="curved-grid" id="curvedGrid">
 
-        <div class="timeline-window">
-            <div class="timeline-track" id="timelineTrack">
+        <a class="curved-card" href="#" target="_blank">
+          <img src="images/project-1.jpg" alt="Project 1">
+          <div class="card-info">
+            <span>01 / BRAND FILM</span>
+            <h3>Visual Stories</h3>
+          </div>
+        </a>
 
-                <article class="timeline-clip"
-                    onclick="window.open('YOUR_VIDEO_LINK_1', '_blank')">
-                    <div class="clip-top">
-                        <span class="clip-number">01 / PROJECT</span>
-                        <span>00:01:24</span>
-                    </div>
-                    <div class="clip-thumbnail">
-                        <!-- Add your thumbnail image here -->
-                        <!-- <img src="images/project-1.jpg" alt="Project 1"> -->
-                    </div>
-                    <div class="clip-info">
-                        <h3>Brand Commercial</h3>
-                        <p>Commercial Editing · Color Grading</p>
-                        <div class="clip-track">
-                            <span></span><span></span><span></span>
-                            <span></span><span></span>
-                        </div>
-                    </div>
-                </article>
+        <a class="curved-card" href="#" target="_blank">
+          <img src="images/project-2.jpg" alt="Project 2">
+          <div class="card-info">
+            <span>02 / COMMERCIAL</span>
+            <h3>Beyond Frames</h3>
+          </div>
+        </a>
 
-                <article class="timeline-clip"
-                    onclick="window.open('YOUR_VIDEO_LINK_2', '_blank')">
-                    <div class="clip-top">
-                        <span class="clip-number">02 / PROJECT</span>
-                        <span>00:02:10</span>
-                    </div>
-                    <div class="clip-thumbnail">
-                        <!-- <img src="images/project-2.jpg" alt="Project 2"> -->
-                    </div>
-                    <div class="clip-info">
-                        <h3>Travel Film</h3>
-                        <p>Cinematic Editing · Storytelling</p>
-                        <div class="clip-track">
-                            <span></span><span></span><span></span>
-                            <span></span><span></span>
-                        </div>
-                    </div>
-                </article>
+        <a class="curved-card" href="#" target="_blank">
+          <img src="images/project-3.jpg" alt="Project 3">
+          <div class="card-info">
+            <span>03 / REELS</span>
+            <h3>Motion Stories</h3>
+          </div>
+        </a>
 
-                <article class="timeline-clip"
-                    onclick="window.open('YOUR_VIDEO_LINK_3', '_blank')">
-                    <div class="clip-top">
-                        <span class="clip-number">03 / PROJECT</span>
-                        <span>00:00:58</span>
-                    </div>
-                    <div class="clip-thumbnail">
-                        <!-- <img src="images/project-3.jpg" alt="Project 3"> -->
-                    </div>
-                    <div class="clip-info">
-                        <h3>Social Media Reel</h3>
-                        <p>Reels · Motion Graphics</p>
-                        <div class="clip-track">
-                            <span></span><span></span><span></span>
-                            <span></span><span></span>
-                        </div>
-                    </div>
-                </article>
+        <a class="curved-card" href="#" target="_blank">
+          <img src="images/project-4.jpg" alt="Project 4">
+          <div class="card-info">
+            <span>04 / MUSIC VIDEO</span>
+            <h3>Rhythm & Motion</h3>
+          </div>
+        </a>
 
-                <article class="timeline-clip"
-                    onclick="window.open('YOUR_VIDEO_LINK_4', '_blank')">
-                    <div class="clip-top">
-                        <span class="clip-number">04 / PROJECT</span>
-                        <span>00:01:35</span>
-                    </div>
-                    <div class="clip-thumbnail">
-                        <!-- <img src="images/project-4.jpg" alt="Project 4"> -->
-                    </div>
-                    <div class="clip-info">
-                        <h3>Music Video</h3>
-                        <p>Music Editing · Visual Effects</p>
-                        <div class="clip-track">
-                            <span></span><span></span><span></span>
-                            <span></span><span></span>
-                        </div>
-                    </div>
-                </article>
+        <a class="curved-card" href="#" target="_blank">
+          <img src="images/project-5.jpg" alt="Project 5">
+          <div class="card-info">
+            <span>05 / CINEMATIC</span>
+            <h3>Visual Journey</h3>
+          </div>
+        </a>
 
-                <article class="timeline-clip"
-                    onclick="window.open('YOUR_VIDEO_LINK_5', '_blank')">
-                    <div class="clip-top">
-                        <span class="clip-number">05 / PROJECT</span>
-                        <span>00:01:12</span>
-                    </div>
-                    <div class="clip-thumbnail">
-                        <!-- <img src="images/project-5.jpg" alt="Project 5"> -->
-                    </div>
-                    <div class="clip-info">
-                        <h3>Product Showcase</h3>
-                        <p>Product Editing · Color Grading</p>
-                        <div class="clip-track">
-                            <span></span><span></span><span></span>
-                            <span></span><span></span>
-                        </div>
-                    </div>
-                </article>
+        <a class="curved-card" href="#" target="_blank">
+          <img src="images/project-6.jpg" alt="Project 6">
+          <div class="card-info">
+            <span>06 / SOCIAL MEDIA</span>
+            <h3>Creative Cuts</h3>
+          </div>
+        </a>
 
-                <article class="timeline-clip"
-                    onclick="window.open('YOUR_VIDEO_LINK_6', '_blank')">
-                    <div class="clip-top">
-                        <span class="clip-number">06 / PROJECT</span>
-                        <span>00:02:05</span>
-                    </div>
-                    <div class="clip-thumbnail">
-                        <!-- <img src="images/project-6.jpg" alt="Project 6"> -->
-                    </div>
-                    <div class="clip-info">
-                        <h3>Event Highlights</h3>
-                        <p>Event Film · Cinematic Editing</p>
-                        <div class="clip-track">
-                            <span></span><span></span><span></span>
-                            <span></span><span></span>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-
-        <div class="timeline-footer">
-            <span>Timeline 01 — 06</span>
-            <div class="timeline-progress">
-                <div class="timeline-progress-bar"
-                    id="timelineProgress"></div>
-            </div>
-            <span class="timeline-hint">SCROLL TO EXPLORE →</span>
-        </div>
-
+      </div>
     </div>
+
+    <button class="gallery-arrow next" id="galleryNext" aria-label="Next projects">›</button>
+  </div>
+
+  <div class="gallery-footer">
+    <span>EXPLORE THE COLLECTION</span>
+    <span id="galleryCount">01 — 06</span>
+  </div>
 </section>
+
 
 
 <!-- ABOUT -->
@@ -2104,6 +2287,65 @@ window.addEventListener("resize", updateTimeline);
 
 window.addEventListener("load", updateTimeline);
 updateTimeline();
+
+    </script>
+
+    <script>
+
+        
+const curvedGrid = document.getElementById("curvedGrid");
+const galleryStage = document.getElementById("galleryStage");
+const galleryCount = document.getElementById("galleryCount");
+
+let galleryRotation = 0;
+let galleryIndex = 1;
+let startX = 0;
+
+function rotateGallery(direction) {
+  galleryRotation += direction * 12;
+  galleryIndex += direction;
+
+  if (galleryIndex > 6) galleryIndex = 1;
+  if (galleryIndex < 1) galleryIndex = 6;
+
+  curvedGrid.style.transform = `rotateY(${galleryRotation}deg)`;
+
+  galleryCount.textContent =
+    String(galleryIndex).padStart(2, "0") + " — 06";
+}
+
+document.getElementById("galleryNext").addEventListener("click", () => {
+  rotateGallery(-1);
+});
+
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  rotateGallery(1);
+});
+
+// Mouse wheel rotation
+galleryStage.addEventListener("wheel", (event) => {
+  event.preventDefault();
+
+  if (event.deltaY > 0) {
+    rotateGallery(-1);
+  } else {
+    rotateGallery(1);
+  }
+}, { passive: false });
+
+// Touch swipe
+galleryStage.addEventListener("touchstart", (event) => {
+  startX = event.touches[0].clientX;
+}, { passive: true });
+
+galleryStage.addEventListener("touchend", (event) => {
+  const endX = event.changedTouches[0].clientX;
+  const difference = endX - startX;
+
+  if (Math.abs(difference) > 45) {
+    rotateGallery(difference > 0 ? 1 : -1);
+  }
+}, { passive: true });
 
     </script>
 
