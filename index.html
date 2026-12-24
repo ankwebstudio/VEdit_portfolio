@@ -468,443 +468,487 @@ section:not(.hero):not(.immersive-projects) {
     color: #FFFFFF;
 }
 
+
 /* =====================================
-   07. CAMERA LENS PROJECT ARCHIVE
+   07. CINEMATIC FILM ARCHIVE
 ===================================== */
 
 .immersive-projects {
-    height: 250vh;
+    height: 190vh;
     padding: 0 !important;
     position: relative;
     overflow: clip;
     background: #080808;
-    color: #f5f3ee;
 }
 
 .immersive-stage {
-    height: 100vh;
-    min-height: 680px;
-    width: 100%;
     position: sticky;
     top: 0;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
     isolation: isolate;
     background:
-        radial-gradient(ellipse at 77% 43%, rgba(90,90,90,.16), transparent 31%),
-        linear-gradient(180deg, #090909 0%, #050505 100%);
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.48)),
+        url("images/project-background.jpg") center/cover no-repeat;
 }
 
-/* Perspective grid floor */
-.immersive-stage::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    left: -18%;
-    right: -18%;
-    bottom: -48%;
-    height: 92%;
-    transform: perspective(480px) rotateX(62deg);
-    transform-origin: center top;
-    background-image:
-        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
-    pointer-events: none;
-}
+/* Browser window */
 
-.immersive-stage::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 48%, rgba(0,0,0,.18));
-    pointer-events: none;
-}
-
-.archive-topline {
-    position: absolute;
-    z-index: 8;
-    top: 6%;
-    left: 5%;
-    right: 5%;
+.browser-window {
+    position: relative;
+    z-index: 2;
+    width: min(76%, 1100px);
+    height: min(78vh, 540px);
+    min-height: 390px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0,0,0,.55);
+    color: #111;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: rgba(255,255,255,.6);
-    font: 9px var(--mono);
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    flex-direction: column;
 }
 
-.archive-topline strong {
-    color: #f5f3ee;
-    font-weight: 500;
-}
+/* Browser top bar */
 
-.archive-topline .archive-status {
+.browser-toolbar {
+    height: 38px;
+    flex-shrink: 0;
+    background: #252525;
     display: flex;
     align-items: center;
-    gap: 9px;
+    padding: 0 14px;
+    gap: 7px;
+    color: #ddd;
 }
 
-.archive-status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
+.browser-dot {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #d9d5c9;
-    box-shadow: 0 0 12px rgba(255,255,255,.7);
 }
 
-.immersive-heading {
+.browser-dot.red { background: #ff5f57; }
+.browser-dot.yellow { background: #febc2e; }
+.browser-dot.green { background: #28c840; }
+
+.browser-address {
     position: absolute;
-    z-index: 7;
-    left: 5%;
-    bottom: 11%;
-    max-width: 620px;
-    pointer-events: none;
-}
-
-.immersive-heading > span {
-    display: block;
-    margin-bottom: 22px;
-    color: rgba(255,255,255,.72);
+    left: 50%;
+    transform: translateX(-50%);
     font: 9px var(--mono);
-    letter-spacing: 3px;
+    color: #aaa;
 }
 
-.immersive-heading h2 {
-    color: #f5f3ee;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(54px, 7.2vw, 105px);
-    font-weight: 400;
-    font-style: italic;
-    line-height: .82;
-    letter-spacing: -5px;
+/* Website navigation inside browser */
+
+.portfolio-browser-nav {
+    height: 55px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
 }
 
-.immersive-heading h2 em {
-    color: #f5f3ee;
-    font-style: italic;
+.portfolio-browser-logo {
+    color: #111;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -1px;
 }
 
-.immersive-heading p {
-    max-width: 330px;
-    margin-top: 25px;
-    color: rgba(255,255,255,.5);
-    font: 10px/1.8 var(--mono);
-    letter-spacing: .3px;
-}
-
-.archive-actions {
+.portfolio-browser-links {
     display: flex;
     align-items: center;
     gap: 25px;
-    margin-top: 24px;
-    pointer-events: auto;
+    font: 9px var(--mono);
+    color: #555;
 }
 
-.archive-book {
-    display: inline-flex;
+.portfolio-browser-links a:hover {
+    color: #c2410c;
+}
+
+.browser-battery {
+    font: 9px var(--mono);
+    color: #222;
+}
+
+/* Browser project area */
+
+.browser-content {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: #fff;
+}
+
+.archive-color-line {
+    position: absolute;
+    left: 10px;
+    top: 25%;
+    width: 2px;
+    height: 42%;
+    background: linear-gradient(
+        to bottom,
+        #ef4444 0 33%,
+        #22c55e 33% 66%,
+        #6366f1 66%
+    );
+}
+
+/* Film canister */
+
+.film-canister {
+    position: relative;
+    z-index: 5;
+    flex: 0 0 155px;
+    width: 155px;
+    height: 270px;
+    margin-left: 11%;
+    border-radius: 24px 24px 18px 18px;
+    background:
+        linear-gradient(
+            90deg,
+            #050505,
+            #303030 18%,
+            #080808 38%,
+            #242424 70%,
+            #050505
+        );
+    box-shadow:
+        12px 15px 25px rgba(0,0,0,.35),
+        inset 0 0 0 2px #555,
+        inset 7px 0 12px rgba(255,255,255,.12);
+    display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
-    padding: 0 23px;
-    background: #f4f2ed;
-    color: #111;
-    font: 9px var(--mono);
-    letter-spacing: 1.5px;
-    transition: .3s ease;
 }
 
-.archive-book:hover {
-    background: #c9c2b3;
-    transform: translateY(-3px);
-}
-
-.archive-link {
-    color: rgba(255,255,255,.5);
-    font: 8px var(--mono);
-    letter-spacing: 2px;
-    transition: color .3s;
-}
-
-.archive-link:hover {
-    color: #fff;
-}
-
-/* Curved film strip */
-.gallery-orbit {
+.film-canister::before {
+    content: "";
     position: absolute;
-    z-index: 3;
-    inset: 0;
-    transform-style: preserve-3d;
-    perspective: 1200px;
-    pointer-events: none;
+    width: 70%;
+    height: 20px;
+    top: -13px;
+    left: 15%;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(#555, #090909);
+    border: 2px solid #333;
 }
 
-.orbit-card {
+.film-canister::after {
+    content: "";
+    position: absolute;
+    width: 70%;
+    height: 12px;
+    bottom: -5px;
+    left: 15%;
+    border-radius: 50%;
+    background: #080808;
+    border: 1px solid #444;
+}
+
+.canister-brand {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -2px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+}
+
+.canister-label {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font: 7px var(--mono);
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+/* Horizontal film strip */
+
+.film-display {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    margin-left: -4px;
+    overflow: hidden;
+}
+
+.film-caption {
+    height: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    color: #9a5b24;
+    font: 8px var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.film-track-window {
+    overflow: hidden;
+    width: 100%;
+}
+
+.film-track {
+    display: flex;
+    width: max-content;
+    transition: transform .7s cubic-bezier(.22,.8,.25,1);
+    will-change: transform;
+}
+
+/* Individual film frames */
+
+.film-frame {
+    width: clamp(180px, 26vw, 285px);
+    flex-shrink: 0;
+    position: relative;
+    padding: 13px 8px;
+    background: #111;
+    border-left: 2px solid #444;
+    border-right: 2px solid #444;
+    cursor: pointer;
+}
+
+.film-frame::before,
+.film-frame::after {
+    content: "";
     position: absolute;
     left: 0;
-    top: 0;
-    width: clamp(82px, 9vw, 142px);
-    aspect-ratio: 3 / 4;
-    display: block;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.42);
-    border-radius: 2px;
-    background: #191919;
-    box-shadow: 0 18px 55px rgba(0,0,0,.55);
-    transform-origin: center center;
-    pointer-events: auto;
-    transition: filter .45s ease, border-color .45s ease;
+    right: 0;
+    height: 12px;
+    background-color: #111;
+    background-image: radial-gradient(
+        circle,
+        #fff 0 5px,
+        transparent 5.5px
+    );
+    background-size: 29px 12px;
+    background-position: 5px center;
+    z-index: 2;
 }
 
-.orbit-card img {
-    position: absolute;
-    inset: 0;
+.film-frame::before { top: 0; }
+.film-frame::after { bottom: 0; }
+
+.film-frame img {
     width: 100%;
-    height: 100%;
+    height: clamp(115px, 17vw, 175px);
     object-fit: cover;
-    filter: saturate(.78);
-    transition: transform .8s ease, filter .8s ease;
-}
-
-.orbit-card:hover {
-    z-index: 6;
-    border-color: rgba(255,255,255,.9);
-    filter: brightness(1.15);
-}
-
-.orbit-card:hover img {
-    transform: scale(1.08);
-    filter: saturate(1.1);
-}
-
-.orbit-card::after {
-    content: "";
-    position: absolute;
-    inset: 55% 0 0;
-    background: linear-gradient(transparent, rgba(0,0,0,.7));
-    pointer-events: none;
-}
-
-.orbit-card-info {
-    position: absolute;
-    z-index: 2;
-    left: 9px;
-    right: 8px;
-    bottom: 9px;
-    color: #fff;
-    opacity: 0;
-    transition: opacity .35s ease;
-}
-
-.orbit-card:hover .orbit-card-info {
-    opacity: 1;
-}
-
-.orbit-card-info span,
-.orbit-card-info small {
     display: block;
-    color: rgba(255,255,255,.8);
-    font: 7px var(--mono);
-    letter-spacing: 1px;
+    filter: saturate(.9);
+    transition: filter .35s, transform .35s;
 }
 
-.orbit-card-info h3 {
-    margin: 5px 0;
-    font: 12px Georgia, serif;
+.film-frame:hover img {
+    filter: saturate(1.2);
+    transform: scale(.98);
 }
 
-/* Oversized camera lens */
-.camera-lens {
+.film-frame-title {
     position: absolute;
-    z-index: 4;
-    width: clamp(330px, 44vw, 650px);
-    aspect-ratio: 1;
-    right: -5%;
-    top: 18%;
-    border-radius: 50%;
-    padding: 13px;
-    background:
-        linear-gradient(135deg, #777 0%, #171717 12%, #454545 24%, #080808 43%, #555 57%, #080808 75%, #777 100%);
-    box-shadow:
-        0 35px 80px rgba(0,0,0,.8),
-        inset 0 0 0 2px rgba(255,255,255,.32),
-        inset 0 0 0 8px rgba(0,0,0,.9),
-        0 0 0 1px rgba(255,255,255,.2);
-    transform: rotate(-9deg);
-    pointer-events: none;
+    z-index: 3;
+    left: 12px;
+    right: 12px;
+    bottom: 17px;
+    color: #fff;
+    font: 8px var(--mono);
+    text-transform: uppercase;
+    text-shadow: 0 1px 5px #000;
 }
 
-.camera-lens::before {
-    content: "";
-    position: absolute;
-    inset: 5%;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 50%;
-    box-shadow: inset 0 0 18px rgba(255,255,255,.13);
-}
+/* Project links */
 
-.lens-glass {
-    position: relative;
-    width: 100%;
-    height: 100%;
+.film-project-links {
+    display: flex;
+    gap: 0;
     overflow: hidden;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,.2);
-    background:
-        radial-gradient(ellipse at 35% 25%, rgba(255,255,255,.22), transparent 25%),
-        radial-gradient(ellipse at 60% 75%, rgba(0,0,0,.9), transparent 44%),
-        radial-gradient(circle at 50% 50%, #333 0%, #171717 37%, #080808 62%, #414141 72%, #090909 78%);
-    box-shadow: inset 0 0 50px rgba(0,0,0,.95), inset 0 0 0 15px rgba(0,0,0,.45);
+    padding-top: 14px;
 }
 
-.lens-glass::before {
-    content: "";
-    position: absolute;
-    inset: 17%;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.18);
-    box-shadow: 0 0 0 18px rgba(0,0,0,.16), 0 0 0 19px rgba(255,255,255,.08);
-}
-
-.lens-glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(125deg, transparent 20%, rgba(255,255,255,.13) 36%, transparent 48%),
-        radial-gradient(ellipse at 70% 30%, rgba(255,255,255,.12), transparent 28%);
-    mix-blend-mode: screen;
-}
-
-.lens-reflection {
-    position: absolute;
-    inset: 25% 15%;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.12);
-    transform: rotate(-25deg) scaleX(.75);
-}
-
-.lens-markings {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    border-radius: 50%;
-    color: rgba(255,255,255,.75);
-    font: 12px var(--mono);
-    letter-spacing: 1px;
-}
-
-.lens-markings span {
-    position: absolute;
+.film-project-link {
+    width: clamp(180px, 26vw, 285px);
+    flex-shrink: 0;
+    text-align: center;
+    color: #111;
+    font-size: 10px;
+    font-weight: 900;
     white-space: nowrap;
 }
 
-.lens-markings .mark-top { top: 5%; left: 39%; }
-.lens-markings .mark-right { top: 43%; right: 1%; transform: rotate(90deg); }
-.lens-markings .mark-bottom { bottom: 6%; left: 35%; }
-.lens-markings .mark-left { top: 42%; left: -2%; transform: rotate(-90deg); }
+.film-project-link:hover {
+    color: #c2410c;
+}
 
-.immersive-bottom {
-    position: absolute;
-    z-index: 8;
-    left: 5%;
-    right: 5%;
-    bottom: 4%;
+/* Browser bottom status */
+
+.browser-status {
+    height: 30px;
+    flex-shrink: 0;
+    padding: 0 20px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    color: rgba(255,255,255,.42);
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    color: #555;
     font: 8px var(--mono);
-    letter-spacing: 2px;
 }
 
-.immersive-progress {
-    height: 1px;
-    flex: 1;
-    overflow: hidden;
-    background: rgba(255,255,255,.2);
+.browser-status-center {
+    letter-spacing: 3px;
 }
 
-.immersive-progress div {
-    width: 0%;
-    height: 100%;
-    background: #f5f3ee;
-}
+/* Scroll indicator outside browser */
 
-.immersive-side-note {
+.film-scroll-hint {
     position: absolute;
-    z-index: 8;
-    right: 3%;
-    bottom: 13%;
-    color: rgba(255,255,255,.3);
-    font: 7px var(--mono);
-    letter-spacing: 2px;
-    writing-mode: vertical-rl;
+    z-index: 5;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,.7);
+    font: 9px var(--mono);
+    letter-spacing: 3px;
+    white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-    .camera-lens {
-        width: 48vw;
-        right: -10%;
-        top: 23%;
+/* Responsive */
+
+@media(max-width: 800px) {
+    .browser-window {
+        width: 90%;
+        height: 70vh;
     }
-    .orbit-card { width: 12vw; }
+
+    .film-canister {
+        flex-basis: 100px;
+        width: 100px;
+        height: 220px;
+        margin-left: 5%;
+    }
+
+    .canister-brand {
+        font-size: 23px;
+    }
+
+    .portfolio-browser-links {
+        gap: 12px;
+    }
 }
 
-@media (max-width: 650px) {
-    .immersive-projects { height: 220vh; }
-    .immersive-stage { min-height: 650px; }
-    .archive-topline {
-        top: 5%;
-        left: 7%;
-        right: 7%;
+@media(max-width: 600px) {
+    .immersive-projects {
+        height: 160vh;
+    }
+
+    .immersive-stage {
+        min-height: 520px;
+    }
+
+    .browser-window {
+        width: 94%;
+        height: 65vh;
+        min-height: 370px;
+        border-radius: 8px;
+    }
+
+    .browser-toolbar {
+        height: 30px;
+    }
+
+    .browser-address {
         font-size: 7px;
-        letter-spacing: 1px;
     }
-    .archive-topline .archive-meta { display: none; }
-    .camera-lens {
-        width: 74vw;
-        right: -25%;
-        top: 20%;
-        opacity: .92;
+
+    .portfolio-browser-nav {
+        height: 43px;
+        padding: 0 12px;
     }
-    .lens-markings { font-size: 8px; }
-    .orbit-card { width: 19vw; }
-    .immersive-heading {
-        left: 7%;
-        bottom: 14%;
-        max-width: 90%;
+
+    .portfolio-browser-logo {
+        font-size: 11px;
     }
-    .immersive-heading > span { font-size: 8px; margin-bottom: 17px; }
-    .immersive-heading h2 {
-        font-size: clamp(49px, 13vw, 72px);
-        letter-spacing: -3px;
+
+    .portfolio-browser-links {
+        gap: 9px;
+        font-size: 7px;
     }
-    .immersive-heading p {
-        max-width: 245px;
-        margin-top: 18px;
+
+    .portfolio-browser-links a:nth-child(3),
+    .portfolio-browser-links a:nth-child(4) {
+        display: none;
+    }
+
+    .browser-battery {
+        display: none;
+    }
+
+    .film-canister {
+        flex-basis: 65px;
+        width: 65px;
+        height: 170px;
+        margin-left: 5%;
+        border-radius: 12px;
+    }
+
+    .canister-brand {
+        font-size: 17px;
+        letter-spacing: -1px;
+    }
+
+    .canister-label {
+        display: none;
+    }
+
+    .film-frame {
+        width: 190px;
+    }
+
+    .film-frame img {
+        height: 125px;
+    }
+
+    .film-project-link {
+        width: 190px;
         font-size: 8px;
     }
-    .archive-actions { gap: 17px; margin-top: 18px; }
-    .archive-book { min-height: 38px; padding: 0 15px; font-size: 8px; }
-    .archive-link { font-size: 7px; }
-    .immersive-bottom {
-        left: 7%;
-        right: 7%;
-        bottom: 5%;
-        gap: 10px;
+
+    .film-caption {
+        font-size: 6px;
+    }
+
+    .browser-status {
+        height: 25px;
+        padding: 0 10px;
         font-size: 7px;
     }
-    .immersive-side-note { display: none; }
+
+    .film-scroll-hint {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .orbit-card, .orbit-card img { transition: none; }
+@media(prefers-reduced-motion: reduce) {
+    .film-track {
+        transition: none;
+    }
 }
 
 /* =====================================
@@ -1428,86 +1472,168 @@ footer {
 </section>
 
 
-<!-- =====================================
-     IMMERSIVE 3D PROJECT GALLERY
-===================================== -->
 
 <section class="immersive-projects" id="projects">
 
     <div class="immersive-stage">
 
-        <div class="archive-topline">
-            <strong>VEDITMAX®</strong>
-            <span class="archive-meta">INDEPENDENT VISUAL STORYTELLING — INDIA</span>
-            <span class="archive-status">SELECTED WORK / 2019 — 2026</span>
-        </div>
+        <div class="browser-window">
 
-        <div class="gallery-orbit" id="galleryOrbit">
-
-            <a class="orbit-card" href="https://example.com/project-1" target="_blank" rel="noopener noreferrer">
-                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700" alt="Cinematic film project">
-                <div class="orbit-card-info"><span>01 / CINEMATIC FILM</span><h3>Beyond The Frame</h3><small>Explore ↗</small></div>
-            </a>
-
-            <a class="orbit-card" href="https://example.com/project-2" target="_blank" rel="noopener noreferrer">
-                <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="Travel film project">
-                <div class="orbit-card-info"><span>02 / TRAVEL FILM</span><h3>Chasing Light</h3><small>Explore ↗</small></div>
-            </a>
-
-            <a class="orbit-card" href="https://example.com/project-3" target="_blank" rel="noopener noreferrer">
-                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700" alt="Brand commercial project">
-                <div class="orbit-card-info"><span>03 / BRAND FILM</span><h3>Visual Identity</h3><small>Explore ↗</small></div>
-            </a>
-
-            <a class="orbit-card" href="https://example.com/project-4" target="_blank" rel="noopener noreferrer">
-                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700" alt="Short film project">
-                <div class="orbit-card-info"><span>04 / SHORT FILM</span><h3>Silent Stories</h3><small>Explore ↗</small></div>
-            </a>
-
-            <a class="orbit-card" href="https://example.com/project-5" target="_blank" rel="noopener noreferrer">
-                <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="Motion graphics project">
-                <div class="orbit-card-info"><span>05 / MOTION GRAPHICS</span><h3>Urban Motion</h3><small>Explore ↗</small></div>
-            </a>
-
-            <a class="orbit-card" href="https://example.com/project-6" target="_blank" rel="noopener noreferrer">
-                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700" alt="Documentary project">
-                <div class="orbit-card-info"><span>06 / DOCUMENTARY</span><h3>The Journey</h3><small>Explore ↗</small></div>
-            </a>
-
-        </div>
-
-        <div class="camera-lens" aria-hidden="true">
-            <div class="lens-glass">
-                <div class="lens-reflection"></div>
+            <!-- Browser toolbar -->
+            <div class="browser-toolbar">
+                <span class="browser-dot red"></span>
+                <span class="browser-dot yellow"></span>
+                <span class="browser-dot green"></span>
+                <span class="browser-address">veditmax.com / selected-work</span>
             </div>
-            <div class="lens-markings">
-                <span class="mark-top">105mm &nbsp; 1:4 L</span>
-                <span class="mark-right">Ø77mm</span>
-                <span class="mark-bottom">CANON EF LENS</span>
-                <span class="mark-left">24 — 105</span>
+
+            <!-- Portfolio navigation -->
+            <div class="portfolio-browser-nav">
+                <div class="portfolio-browser-logo">
+                    VEDITMAX
+                </div>
+
+                <nav class="portfolio-browser-links">
+                    <a href="#home">HOME</a>
+                    <a href="#projects">WORK</a>
+                    <a href="#about">ABOUT</a>
+                    <a href="#services">SERVICES</a>
+                    <a href="#contact">CONTACT</a>
+                </nav>
+
+                <div class="browser-battery">100% ▰</div>
             </div>
-        </div>
 
-        <div class="immersive-heading">
-            <span>SELECTED WORK 2019 — 2026</span>
-            <h2>Every frame,<br>every story.</h2>
-            <p>Twelve years of visual experiments, moving images and stories worth remembering. Hover to feel it, click to see it full.</p>
-            <div class="archive-actions">
-                <a href="#contact" class="archive-book">BOOK A SESSION</a>
-                <a href="#about" class="archive-link">VIEW ARCHIVE ↗</a>
+            <!-- Project film area -->
+            <div class="browser-content">
+
+                <div class="archive-color-line"></div>
+
+                <!-- Film canister -->
+                <div class="film-canister">
+                    <div class="canister-brand">
+                        VEDITMAX
+                    </div>
+                    <div class="canister-label">
+                        SELECTED WORKS
+                    </div>
+                </div>
+
+                <!-- Film strip -->
+                <div class="film-display">
+
+                    <div class="film-caption">
+                        <span>SELECTED PROJECTS / 2026</span>
+                        <span>VISUAL ARCHIVE</span>
+                    </div>
+
+                    <div class="film-track-window">
+                        <div class="film-track" id="filmTrack">
+
+                            <a class="film-frame"
+                               href="YOUR_PROJECT_LINK_1"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <img src="images/project-1.jpg"
+                                     alt="Project 1">
+                                <span class="film-frame-title">
+                                    PROJECT 01
+                                </span>
+                            </a>
+
+                            <a class="film-frame"
+                               href="YOUR_PROJECT_LINK_2"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <img src="images/project-2.jpg"
+                                     alt="Project 2">
+                                <span class="film-frame-title">
+                                    PROJECT 02
+                                </span>
+                            </a>
+
+                            <a class="film-frame"
+                               href="YOUR_PROJECT_LINK_3"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <img src="images/project-3.jpg"
+                                     alt="Project 3">
+                                <span class="film-frame-title">
+                                    PROJECT 03
+                                </span>
+                            </a>
+
+                            <a class="film-frame"
+                               href="YOUR_PROJECT_LINK_4"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <img src="images/project-4.jpg"
+                                     alt="Project 4">
+                                <span class="film-frame-title">
+                                    PROJECT 04
+                                </span>
+                            </a>
+
+                            <a class="film-frame"
+                               href="YOUR_PROJECT_LINK_5"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <img src="images/project-5.jpg"
+                                     alt="Project 5">
+                                <span class="film-frame-title">
+                                    PROJECT 05
+                                </span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Links under film frames -->
+                    <div class="film-project-links">
+
+                        <a class="film-project-link"
+                           href="YOUR_PROJECT_LINK_1"
+                           target="_blank">CHECK OUT PROJECT ↗</a>
+
+                        <a class="film-project-link"
+                           href="YOUR_PROJECT_LINK_2"
+                           target="_blank">CHECK OUT PROJECT ↗</a>
+
+                        <a class="film-project-link"
+                           href="YOUR_PROJECT_LINK_3"
+                           target="_blank">CHECK OUT PROJECT ↗</a>
+
+                        <a class="film-project-link"
+                           href="YOUR_PROJECT_LINK_4"
+                           target="_blank">CHECK OUT PROJECT ↗</a>
+
+                        <a class="film-project-link"
+                           href="YOUR_PROJECT_LINK_5"
+                           target="_blank">CHECK OUT PROJECT ↗</a>
+
+                    </div>
+
+                </div>
+
             </div>
+
+            <!-- Browser footer -->
+            <div class="browser-status">
+                <span>RECORDING</span>
+                <span class="browser-status-center">3..2..1..0..1..2..3</span>
+                <span>13:15</span>
+            </div>
+
         </div>
 
-        <div class="immersive-bottom">
-            <span>SCROLL TO EXPLORE</span>
-            <div class="immersive-progress"><div id="immersiveProgress"></div></div>
-            <span id="immersiveCounter">01 / 06</span>
+        <div class="film-scroll-hint">
+            SCROLL TO EXPLORE ↓
         </div>
 
-        <div class="immersive-side-note">VEDITMAX — VISUAL ARCHIVE</div>
     </div>
 
 </section>
+
 
 
 <!-- =====================================
@@ -1756,101 +1882,65 @@ themeToggle.addEventListener("click", () => {
 });
 
 
-/* -------------------------------------
-   3. CAMERA LENS PROJECT ARCHIVE
-------------------------------------- */
 
-const orbit = document.getElementById("galleryOrbit");
-const projectCards = [...document.querySelectorAll(".orbit-card")];
-const projectSection = document.getElementById("projects");
-const progressBar = document.getElementById("immersiveProgress");
-const counter = document.getElementById("immersiveCounter");
-const projectTotal = projectCards.length;
+/* =====================================
+   3. CINEMATIC FILM STRIP SCROLL
+===================================== */
 
-let galleryProgress = 0;
-let galleryTicking = false;
+const filmSection = document.querySelector(".immersive-projects");
+const filmTrack = document.getElementById("filmTrack");
+const filmLinks = document.querySelector(".film-project-links");
 
-function arrangeGallery() {
-    if (!projectCards.length) return;
+function updateFilmStrip() {
 
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    const isMobile = width <= 650;
+    if (!filmSection || !filmTrack) return;
 
-    projectCards.forEach((card, index) => {
-        // The cards follow a rising arc that visually leads into the lens.
-        const t = index / Math.max(projectTotal - 1, 1);
-        const x = width * (0.05 + t * (isMobile ? 0.76 : 0.70));
-        const curve = Math.sin(t * Math.PI);
-        const y = height * (isMobile ? 0.36 : 0.34) - curve * height * (isMobile ? 0.14 : 0.18);
-        const rotation = -16 + t * 27;
-        const scale = 0.72 + curve * 0.28;
+    const sectionRect = filmSection.getBoundingClientRect();
 
-        card.dataset.baseX = x;
-        card.dataset.baseY = y;
-        card.dataset.baseRotation = rotation;
-        card.dataset.baseScale = scale;
-    });
+    const scrollDistance =
+        filmSection.offsetHeight - window.innerHeight;
 
-    updateGallery();
-}
-
-function updateGallery() {
-    const rect = projectSection.getBoundingClientRect();
-    const scrollDistance = projectSection.offsetHeight - window.innerHeight;
-
-    galleryProgress = scrollDistance > 0
-        ? Math.min(1, Math.max(0, -rect.top / scrollDistance))
+    const progress = scrollDistance > 0
+        ? Math.min(1, Math.max(0, -sectionRect.top / scrollDistance))
         : 0;
 
-    const width = window.innerWidth;
-    const isMobile = width <= 650;
-    const drift = galleryProgress * (isMobile ? 70 : 150);
+    const filmWindow =
+        document.querySelector(".film-track-window");
 
-    projectCards.forEach((card, index) => {
-        const x = Number(card.dataset.baseX) - drift * (index / projectTotal);
-        const y = Number(card.dataset.baseY) + Math.sin(galleryProgress * Math.PI * 2 + index * .35) * 12;
-        const rotation = Number(card.dataset.baseRotation);
-        const scale = Number(card.dataset.baseScale);
-
-        card.style.transform =
-            `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`;
-        card.style.zIndex = String(index + 1);
-    });
-
-    // Subtle camera movement gives the lens a dimensional, cinematic feel.
-    const lens = document.querySelector(".camera-lens");
-    if (lens) {
-        lens.style.transform = `translateY(${Math.sin(galleryProgress * Math.PI) * -12}px) rotate(${-9 + galleryProgress * 4}deg)`;
-    }
-
-    if (progressBar) progressBar.style.width = `${galleryProgress * 100}%`;
-
-    const activeIndex = Math.min(
-        projectTotal,
-        Math.floor(galleryProgress * projectTotal) + 1
+    const maxMove = Math.max(
+        0,
+        filmTrack.scrollWidth - filmWindow.clientWidth
     );
 
-    if (counter) {
-        counter.textContent =
-            `${String(activeIndex).padStart(2, "0")} / ${String(projectTotal).padStart(2, "0")}`;
-    }
+    const movement = maxMove * progress;
 
-    galleryTicking = false;
-}
+    filmTrack.style.transform =
+        `translate3d(${-movement}px, 0, 0)`;
 
-function requestGalleryUpdate() {
-    if (!galleryTicking) {
-        requestAnimationFrame(updateGallery);
-        galleryTicking = true;
+    if (filmLinks) {
+        filmLinks.style.transform =
+            `translate3d(${-movement}px, 0, 0)`;
     }
 }
 
-window.addEventListener("scroll", requestGalleryUpdate, { passive: true });
-window.addEventListener("resize", arrangeGallery);
-window.addEventListener("load", arrangeGallery);
+let filmAnimationPending = false;
 
-arrangeGallery();
+window.addEventListener("scroll", () => {
+    if (!filmAnimationPending) {
+        requestAnimationFrame(() => {
+            updateFilmStrip();
+            filmAnimationPending = false;
+        });
+
+        filmAnimationPending = true;
+    }
+}, { passive: true });
+
+window.addEventListener("resize", updateFilmStrip);
+window.addEventListener("load", updateFilmStrip);
+
+updateFilmStrip();
+
 
 </script>
 
