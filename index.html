@@ -1043,6 +1043,97 @@ footer {
     }
 }
 
+    /* THEME VARIABLES */
+
+:root {
+    --bg: #1A0B2E;
+    --surface: #261442;
+    --white: #FFFFFF;
+    --muted: #CAB5FD;
+    --accent: #7C3AED;
+    --pink: #EC4899;
+    --lavender: #CAB5FD;
+    --line: rgba(255,255,255,.15);
+}
+
+body.light-mode {
+    --bg: #FFFFFF;
+    --surface: #F5F0FF;
+    --white: #1A0B2E;
+    --muted: #66547E;
+    --accent: #7C3AED;
+    --pink: #EC4899;
+    --lavender: #7C3AED;
+    --line: rgba(26,11,46,.15);
+}
+
+/* APPLY THEME */
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    transition: background .35s ease, color .35s ease;
+}
+
+.showreel,
+.about {
+    background: var(--surface);
+    transition: background .35s ease;
+}
+
+.navbar {
+    background: var(--bg);
+    border-color: var(--line);
+}
+
+.nav-links a,
+.text-btn {
+    color: var(--white);
+}
+
+.section-note,
+.hero-description,
+.project-info p,
+.about-text p {
+    color: var(--muted);
+}
+
+.service-card:hover {
+    background: var(--surface);
+}
+
+.cube-face {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+/* THEME TOGGLE */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--white);
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.theme-toggle:hover {
+    background: var(--accent);
+    color: white;
+    transform: rotate(25deg);
+}
+
+@media(max-width:650px) {
+    .theme-toggle {
+        margin-left: auto;
+        margin-right: 15px;
+    }
+}
+
 </style>
 </head>
 
@@ -1053,6 +1144,11 @@ footer {
     <a href="#" class="logo">EDIT<span>MORA.</span></a>
 
     <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+    <button class="theme-toggle" id="themeToggle"
+        aria-label="Switch to light mode">
+    ☀
+</button>
 
     <nav class="nav-links" id="navLinks">
         <a href="#home">HOME</a>
@@ -1536,6 +1632,44 @@ window.addEventListener("resize", createCube);
 
 createCube();
 
+    </script>
+
+    <script>
+
+        // DAY / NIGHT MODE
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+}
+
+function updateThemeButton() {
+    const isLight = document.body.classList.contains("light-mode");
+
+    themeToggle.textContent = isLight ? "☾" : "☀";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Switch to night mode" : "Switch to day mode"
+    );
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+
+    const theme = document.body.classList.contains("light-mode")
+        ? "light"
+        : "dark";
+
+    localStorage.setItem("portfolio-theme", theme);
+
+    updateThemeButton();
+});
     </script>
 
 </body>
