@@ -1484,6 +1484,31 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeProject();
 });
 
+
+        
+// MOUSE WHEEL ROTATION
+let wheelLocked = false;
+
+scene.addEventListener("wheel", (e) => {
+    e.preventDefault();
+
+    if (wheelLocked) return;
+
+    wheelLocked = true;
+
+    if (e.deltaY > 0) {
+        nextProject();
+    } else {
+        prevProject();
+    }
+
+    setTimeout(() => {
+        wheelLocked = false;
+    }, 900);
+
+}, { passive: false });
+
+
 // Touch swipe
 scene.addEventListener("touchstart", (e) => {
     startX = e.touches[0].clientX;
